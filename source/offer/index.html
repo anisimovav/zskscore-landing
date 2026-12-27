@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <!--THEME_BOOT-->
+    <!--SEO_HEAD-->
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/offer.css" />
+    <script type="module" src="/src/offer.js"></script>
+  </head>
+  <body class="offer-page">
+    <a class="skip-link" href="#offer-text">Перейти к тексту оферты</a>
+    <header class="site-header">
+      <div class="wrap header-content">
+        <a class="brand" href="/" aria-label="ZSK Risk — на главную"
+          ><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span
+            >ZSK <span class="brand-risk">Risk</span></span
+          ></a
+        >
+        <a class="offer-back" href="/">← На главную</a>
+        <!--THEME_TOGGLE-->
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div class="offer-intro">
+        <nav class="offer-eyebrow offer-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true"> / </span><span aria-current="page">Публичная оферта</span></nav>
+        <h1>Публичная оферта</h1>
+        <p class="offer-subtitle">{{offerSubtitle}}</p>
+        <a
+          class="button primary"
+          href="/public-offer.pdf"
+          download="public_offer_zskscorebot.pdf"
+          >Скачать PDF <span aria-hidden="true">↓</span></a
+        >
+        <!--OFFER_METADATA-->
+      </div>
+      <div class="offer-layout">
+        <aside class="offer-sidebar">
+          <nav aria-label="Содержание оферты">
+            <h2>Содержание</h2>
+            <!--OFFER_CONTENTS-->
+          </nav>
+        </aside>
+        <details class="offer-mobile-contents">
+          <summary>Содержание оферты</summary>
+          <nav aria-label="Содержание оферты"><!--OFFER_CONTENTS--></nav>
+        </details>
+        <article
+          class="offer-text"
+          id="offer-text"
+          aria-label="Полный текст публичной оферты"
+        >
+          <!--OFFER_TEXT-->
+        </article>
+      </div>
+    </main>
+    <footer class="offer-footer wrap">
+      <a href="/">← Вернуться на главную</a>
+      <a href="#main">К началу документа ↑</a>
+    </footer>
+  </body>
+</html>

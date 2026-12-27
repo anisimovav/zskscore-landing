@@ -1,0 +1,69 @@
+{
+  "currency": "RUB",
+  "lookupPrice": 100,
+  "membershipPrice": 1000,
+  "membershipDays": 30,
+  "membershipChecks": 300,
+  "dailyManualLimit": 30,
+  "subscriptionPrice": 100,
+  "subscriptionDays": 30,
+  "orangeFreshnessMonths": 6,
+  "notificationPrice": 0,
+  "notificationChecks": 1,
+  "metadata": {
+    "sourceFiles": [
+      "bot.py",
+      "risk_service.py",
+      "bot_instructions.py",
+      "assets/zsk_pay_rules.png"
+    ],
+    "provenance": {
+      "lookupPrice": {
+        "source": "source default",
+        "constant": "LOOKUP_PRICE_MINOR"
+      },
+      "membershipPrice": {
+        "source": "source default",
+        "constant": "MEMBERSHIP_PRICE_MINOR"
+      },
+      "membershipDays": {
+        "source": "source default",
+        "constant": "MEMBERSHIP_DURATION_DAYS"
+      },
+      "membershipChecks": {
+        "source": "source default",
+        "constant": "MEMBERSHIP_INCLUDED_CHECKS_TOTAL"
+      },
+      "dailyManualLimit": {
+        "source": "source default",
+        "constant": "MEMBERSHIP_DAILY_MANUAL_LIMIT"
+      },
+      "subscriptionPrice": {
+        "source": "source default",
+        "constant": "COMPANY_SUBSCRIPTION_PRICE_MINOR"
+      },
+      "subscriptionDays": {
+        "source": "source default",
+        "constant": "COMPANY_SUBSCRIPTION_DURATION_DAYS"
+      },
+      "orangeFreshnessMonths": {
+        "source": "source default",
+        "constant": "DEFAULT_ORANGE_FRESHNESS_MONTHS"
+      }
+    },
+    "liveConfigurationVerified": true,
+    "note": "Публичные цены, сроки, лимиты и свежесть типологий сверены с окружением работающего production-контейнера и его исходными константами. Проверка не выполняла оплат или запросов к боту. Уведомление не имеет отдельной денежной платы, но расходует одну проверку общего пакета.",
+    "liveConfigurationVerifiedAt": "2026-12-25T13:03:40.600238+00:00",
+    "liveConfigurationVerifiedFields": [
+      "lookupPrice",
+      "membershipPrice",
+      "membershipDays",
+      "membershipChecks",
+      "dailyManualLimit",
+      "subscriptionPrice",
+      "subscriptionDays",
+      "orangeFreshnessMonths"
+    ],
+    "liveConfigurationVerificationReport": "qa/pricing-live-check.json"
+  }
+}

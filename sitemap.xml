@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://zskscore.ru/</loc>
-  </url>
-  <url>
-    <loc>https://zskscore.ru/offer/</loc>
-  </url>
+  <url><loc>https://zskscore.ru/</loc></url>
+  <url><loc>https://zskscore.ru/offer/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/check/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/colors/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/dates/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/typologies/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/rejections/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/monitor/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/payments/</loc></url>
+  <url><loc>https://zskscore.ru/knowledge/sources/</loc></url>
 </urlset>

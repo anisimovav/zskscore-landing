@@ -1,0 +1,8 @@
+**/node_modules/
+source/dist/
+source/qa/*
+!source/qa/.gitkeep
+**/.env
+**/.env.*
+**/*.log
+**/.DS_Store

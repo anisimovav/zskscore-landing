@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <!--THEME_BOOT-->
+    <!--SEO_HEAD-->
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+    <noscript
+      ><style>
+        .js-only {
+          display: none !important;
+        }
+        .static-summary,
+        .report-example[hidden],
+        .report-panel[hidden],
+        .knowledge-article[hidden] {
+          display: block !important;
+        }
+        .knowledge-article {
+          margin-bottom: 48px;
+        }
+        .knowledge-nav {
+          display: none;
+        }
+        .reader-content {
+          grid-column: 1/-1;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <svg class="icon-library" aria-hidden="true">
+      <defs>
+        <symbol id="telegram" viewBox="0 0 24 24">
+          <path d="m21 3-4 18-6-5-3 3v-6L21 3ZM8 13l-6-3 19-7M11 16 21 3" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="external" viewBox="0 0 24 24">
+          <path d="M7 17 17 7M7 7h10v10" />
+        </symbol>
+        <symbol id="bell" viewBox="0 0 24 24">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" />
+        </symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M16 8V3H4v13h4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <div class="wrap header-content">
+        <a class="brand" href="#" title="На главную"
+          ><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span
+            >ZSK <span class="brand-risk">Risk</span></span
+          ></a
+        >
+        <nav class="desktop-nav" aria-label="Навигация">
+          <a href="#report">Что в отчёте</a><a href="#pricing">Тарифы</a
+          ><a href="#knowledge">База знаний</a>
+        </nav>
+        <a
+          class="header-bot"
+          href="https://t.me/zskscorebot"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg aria-hidden="true"><use href="#telegram" /></svg
+          ><span>Открыть бота</span></a
+        >
+        <!--THEME_TOGGLE-->
+        <button
+          class="menu-toggle js-only"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+      <nav
+        id="mobile-menu"
+        class="mobile-nav wrap"
+        aria-label="Мобильная навигация"
+        hidden
+      >
+        <a href="#report">Что в отчёте</a><a href="#pricing">Тарифы</a
+        ><a href="#knowledge">База знаний</a
+        ><a href="#usage">Как пользоваться</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Проверка контрагентов<br />по ИНН в Telegram</h1>
+          <p class="hero-description">
+            Узнайте статус риска, посмотрите историю ЗСК и отказы. Подключите
+            мониторинг, чтобы получать обновления по важным компаниям.
+          </p>
+          <div class="hero-action">
+            <a
+              class="button primary"
+              href="https://t.me/zskscorebot"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg aria-hidden="true"><use href="#telegram" /></svg>Открыть
+              бота</a
+            ><a class="hero-guide" href="#usage">Как пользоваться</a>
+          </div>
+          <p class="hero-caption">
+            Отправьте ИНН организации или ИП — 10 или 12 цифр
+          </p>
+        </div>
+        <div class="hero-brand">
+          <picture>
+            <source
+              media="(min-width: 581px)"
+              type="image/webp"
+              srcset="/brand-logo-480.webp 480w, /brand-logo-768.webp 768w, /brand-logo.webp 1254w"
+              sizes="(min-width: 1392px) 459px, (min-width: 1101px) calc(37.04vw - 57.04px), (min-width: 801px) calc(37.04vw - 52.59px), calc(37.74vw - 26.79px)"
+            />
+            <img
+              src="/brand-logo-96.webp"
+              srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w"
+              sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px"
+              width="1254"
+              height="1254"
+              alt="Логотип ZSK Risk со светофором риска и знаком Telegram"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <section
+        class="report-section wrap"
+        id="report"
+        aria-labelledby="report-title"
+      >
+        <div class="section-opening">
+          <h2 id="report-title">Один ИНН —<br />подробный отчёт</h2>
+          <p>
+            Реквизиты, факторы для проверки, статус ЗСК, история риска и отказы —
+            в одном ответе в Telegram. Каждый раздел помогает разобраться в своей части проверки.
+          </p>
+        </div>
+        <div class="report-example-intro">
+          <p>Посмотрите на три разные ситуации</p>
+          <span>В каждом примере — все разделы отчёта</span>
+        </div>
+        <!--REPORT_CHOOSER-->
+        <div class="report-layout">
+          <aside class="report-outline">
+            <p class="report-outline-label">Внутри одного отчёта</p>
+            <!--REPORT_OUTLINE-->
+            <a class="report-outline-cta" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Проверить свой ИНН <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+          </aside>
+          <div class="report-sheet" data-nosnippet>
+            <div class="report-sheet-header"><span>ZSK Risk</span><span>Отчёт по контрагенту</span></div>
+            <p class="visually-hidden" role="status" aria-live="polite" data-report-announcement></p>
+            <!--REPORTS-->
+            <div class="report-sheet-footer">
+              <p>Состав реального отчёта зависит от доступных сведений. Дата реестра указана отдельно от даты запроса</p>
+              <a href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Получить свой отчёт в Telegram <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="status-reference">
+          <div class="status-reference-intro">
+            <h3>Цвета и статусы</h3>
+            <a href="#knowledge-colors">Подробно о статусах</a>
+          </div>
+          <p class="status-reference-context">
+            ЗСК — «Знай своего клиента», платформа Банка России с тремя уровнями риска:
+            низким, средним и высоким. В отчёте бота дополнительно используются
+            оранжевый и белый цвета.
+          </p>
+          <div class="status-legend">
+            <div>
+              <span class="small-dot green"></span>
+              <p><strong>Зелёный</strong>Нет записи в текущем реестре</p>
+            </div>
+            <div>
+              <span class="small-dot yellow"></span>
+              <p><strong>Жёлтый</strong>Риск без указанных типологий</p>
+            </div>
+            <div>
+              <span class="small-dot orange"></span>
+              <p><strong>Оранжевый</strong>Жёлтый с типологиями</p>
+            </div>
+            <div>
+              <span class="small-dot red"></span>
+              <p><strong>Красный</strong>Красный уровень риска ЗСК</p>
+            </div>
+            <div>
+              <span class="small-dot white"></span>
+              <p><strong>Белый</strong>Ликвидация; до регистрации в истории</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="usage-section" id="usage" aria-labelledby="usage-title">
+        <div class="wrap usage-layout">
+          <div class="usage-explanation">
+            <h2 id="usage-title">Как пользоваться<br />ZSK Risk</h2>
+            <p>
+              Разовый запрос — для одной задачи. Абонемент — для регулярной
+              работы. Мониторинг — для компаний, которые важно не потерять из
+              виду.
+            </p>
+            <a class="text-link" href="#knowledge-monitor"
+              >Разобраться в мониторинге
+              <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="usage-details">
+            <ol class="setup-steps">
+              <li>
+                <span>1</span>
+                <div>
+                  <h3>Пополните кошелёк</h3>
+                  <p>
+                    Деньги зачисляются на внутренний баланс. Само пополнение не
+                    активирует абонемент.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>2</span>
+                <div>
+                  <h3>Выберите способ работы</h3>
+                  <p>
+                    Платите за отдельные проверки или купите абонемент командой
+                    <code>/abonement</code>.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>3</span>
+                <div>
+                  <h3>Добавьте компании в мониторинг</h3>
+                  <p>
+                    Нажмите «Подписаться» в карточке. Нужны действующий
+                    абонемент и остаток проверок.
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <div class="quota-example">
+              <div class="quota-heading">
+                <span>Пример расхода пакета</span
+                ><span class="quota-unit">проверки</span>
+              </div>
+              <div class="quota-math">
+                <span>{{membershipChecks}}</span><span>−</span><span>1</span
+                ><span>=</span><strong>{{checksAfterOne}}</strong>
+              </div>
+              <p>
+                Один ручной запрос <strong>или</strong> одно доставленное
+                персональное уведомление. Уведомления не расходуют дневной лимит
+                ручных запросов.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="wrap monitoring-rule">
+          <svg aria-hidden="true"><use href="#bell" /></svg>
+          <p>
+            <strong>Новый реестр — новое уведомление.</strong> Бот присылает
+            сведения по вашим компаниям даже без изменения цвета. О новых
+            отказах сообщает отдельно.
+          </p>
+          <a
+            href="#knowledge-monitor"
+            aria-label="Узнать все условия мониторинга"
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+
+      <section
+        class="pricing wrap"
+        id="pricing"
+        aria-labelledby="pricing-title"
+      >
+        <div class="pricing-placard">
+          <div class="pricing-header">
+            <h2 id="pricing-title">Тарифы и лимиты</h2>
+            <a href="#usage"
+              >Как расходуются проверки
+              <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <!--PRICING-->
+          <div class="pricing-footer">
+            <p>Пополнение кошелька и покупка абонемента — разные действия.</p>
+            <a href="#knowledge-payments">Все правила оплаты</a>
+          </div>
+        </div>
+        <p class="price-source">
+          <a href="/payment-rules.png" target="_blank" rel="noopener noreferrer"
+            >Памятка из бота</a
+          >. Перед оплатой проверьте стоимость и остаток в боте:
+          <code>/balance</code>.
+        </p>
+      </section>
+
+      <section
+        class="knowledge-section wrap"
+        id="knowledge"
+        aria-labelledby="knowledge-title"
+      >
+        <div class="knowledge-heading">
+          <div>
+            <h2 id="knowledge-title">База знаний</h2>
+            <p>
+              Та же инструкция, что в боте. Здесь можно прочитать её целиком<br
+                class="wide-only"
+              />
+              и найти расшифровку конкретного кода.
+            </p>
+          </div>
+          <span class="knowledge-size"
+            >8 разделов<br /><strong
+              >{{riskCount}} типология риска</strong
+            ></span
+          >
+        </div>
+        <div class="knowledge-search js-only">
+          <svg aria-hidden="true"><use href="#search" /></svg
+          ><label class="visually-hidden" for="knowledge-query"
+            >Найти в базе знаний</label
+          ><input
+            id="knowledge-query"
+            type="search"
+            placeholder="Например: зелёный статус, 8.01, абонемент"
+            autocomplete="off"
+            spellcheck="false"
+          /><button id="clear-search" type="button" hidden>Очистить</button
+          ><span class="search-hint" aria-hidden="true"
+            >По статьям и кодам</span
+          >
+        </div>
+        <p class="knowledge-directory-link"><a href="/knowledge/">Открыть все статьи базы знаний →</a></p>
+        <div class="knowledge-reader"><!--KNOWLEDGE--></div>
+        <div class="knowledge-help">
+          <p>Не нашли ответ на свой вопрос?</p>
+          <a
+            href="https://t.me/zskscore_feedback_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Написать в поддержку
+            <svg aria-hidden="true"><use href="#external" /></svg
+          ></a>
+        </div>
+      </section>
+
+      <section class="closing wrap">
+        <div>
+          <h2>Проверьте контрагента<br />в ZSK Risk</h2>
+          <p>Откройте бота, нажмите «Начать» и отправьте ИНН.</p>
+        </div>
+        <a
+          class="button primary"
+          href="https://t.me/zskscorebot"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg aria-hidden="true"><use href="#telegram" /></svg>Открыть
+          @zskscorebot</a
+        >
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-main">
+        <a class="brand" href="#" title="На главную"
+          ><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span
+            >ZSK <span class="brand-risk">Risk</span></span
+          ></a
+        >
+        <p>Информация для решений<br />о ваших контрагентах.</p>
+        <a
+          href="https://t.me/zskscore_feedback_bot"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Поддержка</a
+        ><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a>
+      </div>
+      <div class="footer-legal">
+        <span>© <span id="year">2026</span> ZSK Risk</span>
+        <p>
+          Независимый информационный сервис. Отчёт основан на доступных данных и
+          не гарантирует отсутствие рисков. Дата реестра указана в карточке.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <script>// Inlined in both document heads so the first frame uses the right palette.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const key = "zsk-theme";
+  const valid = (value) => value === "light" || value === "dark";
+  const preview = () => new URLSearchParams(location.search).get("theme");
+  let preference;
+  let button;
+  let links = [];
+
+  function readPreference() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Storage can be disabled. The button still works for this page.
+    }
+  }
+
+  function apply() {
+    const requested = preview();
+    const explicit = valid(requested) ? requested : preference;
+    const light = valid(explicit) ? explicit === "light" : media.matches;
+    root.dataset.theme = light ? "light" : "dark";
+    meta.content = light ? "#f7f9fd" : "#040a16";
+    if (!button) return;
+    button.title = light ? "Включить тёмную тему" : "Включить светлую тему";
+    button.setAttribute("aria-label", button.title);
+    for (const [link, href] of links) {
+      const url = new URL(href, location.origin);
+      if (valid(requested)) url.searchParams.set("theme", requested);
+      link.setAttribute(
+        "href",
+        valid(requested) ? url.pathname + url.search + url.hash : href,
+      );
+    }
+  }
+
+  readPreference();
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".theme-toggle");
+    links = Array.from(
+      document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/offer/"], a[href^="/knowledge/"]'),
+      (link) => [link, link.getAttribute("href")],
+    );
+    apply();
+    button.addEventListener("click", () => {
+      preference = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // Keep the choice in memory.
+      }
+      if (valid(preview())) {
+        const url = new URL(location.href);
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  window.addEventListener("popstate", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      readPreference();
+      apply();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      readPreference();
+      apply();
+    }
+  });
+})();
+</script>
+    <title>Типологии ЗСК: коды риска и расшифровки — ZSK Risk</title>
+    <meta name="description" content="Справочник типологий ЗСК: коды риска, группы и расшифровки из инструкции @zskscorebot. Как соотносятся типологии, цвет статуса и история организации." />
+    
+    <link rel="canonical" href="https://zskscore.ru/knowledge/typologies/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ZSK Risk" />
+    <meta property="og:url" content="https://zskscore.ru/knowledge/typologies/" />
+    <meta property="og:title" content="Типологии ЗСК: коды риска и расшифровки — ZSK Risk" />
+    <meta property="og:description" content="Справочник типологий ЗСК: коды риска, группы и расшифровки из инструкции @zskscorebot. Как соотносятся типологии, цвет статуса и история организации." />
+    <meta property="og:image" content="https://zskscore.ru/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Типологии ЗСК: коды риска и расшифровки — ZSK Risk" />
+    <meta name="twitter:description" content="Справочник типологий ЗСК: коды риска, группы и расшифровки из инструкции @zskscorebot. Как соотносятся типологии, цвет статуса и история организации." />
+    <meta name="twitter:image" content="https://zskscore.ru/social-preview.png" />
+    <meta name="twitter:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zskscore.ru/#website","url":"https://zskscore.ru/","name":"ZSK Risk","alternateName":"ZSK Score Bot","inLanguage":"ru"},{"@type":"WebPage","@id":"https://zskscore.ru/knowledge/typologies/#webpage","url":"https://zskscore.ru/knowledge/typologies/","name":"Типологии ЗСК: коды риска и расшифровки — ZSK Risk","description":"Справочник типологий ЗСК: коды риска, группы и расшифровки из инструкции @zskscorebot. Как соотносятся типологии, цвет статуса и история организации.","inLanguage":"ru","isPartOf":{"@id":"https://zskscore.ru/#website"},"breadcrumb":{"@id":"https://zskscore.ru/knowledge/typologies/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://zskscore.ru/knowledge/typologies/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zskscore.ru/"},{"@type":"ListItem","position":2,"name":"База знаний","item":"https://zskscore.ru/knowledge/"},{"@type":"ListItem","position":3,"name":"Типологии ЗСК","item":"https://zskscore.ru/knowledge/typologies/"}]}]}</script>
+    <link rel="stylesheet" href="/assets/analytics-BDgM6x1F.css" />
+    <link rel="stylesheet" href="/assets/knowledge-CqUvrJc6.css" />
+    <link rel="modulepreload" href="/assets/analytics-BqTNYz20.js" />
+    <script type="module" src="/assets/knowledge-Jcv9PNMg.js"></script>
+    <noscript><style>.js-only{display:none!important}</style></noscript>
+  </head>
+  <body class="knowledge-page knowledge-topic-page">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="site-header knowledge-page-header"><div class="wrap knowledge-header-inner">
+      <a class="brand" href="/" aria-label="ZSK Risk — на главную"><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span>ZSK <span class="brand-risk">Risk</span></span></a>
+      <a class="knowledge-header-home" href="/">На главную</a>
+      <a class="knowledge-header-bot" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">
+  <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3" />
+    <path
+      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+    />
+  </svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z" />
+  </svg>
+</button>
+
+    </div></header>
+    <main class="wrap knowledge-page-main" id="main">
+      <nav class="knowledge-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/knowledge/">База знаний</a></li><li><span aria-current="page">Типологии ЗСК</span></li></ol></nav>
+      <details class="knowledge-mobile-nav"><summary>Все разделы базы знаний <svg aria-hidden="true"><use href="#arrow"/></svg></summary><nav aria-label="Разделы базы знаний"><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/" aria-current="page">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></details><div class="knowledge-page-layout"><aside class="knowledge-page-sidebar"><nav aria-label="Разделы базы знаний"><a class="knowledge-all-link" href="/knowledge/">База знаний</a><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/" aria-current="page">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-offer-link" href="/offer/">Оферта и условия <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></aside><div class="knowledge-page-reader"><article class="knowledge-article" id="knowledge-typologies" data-topic="typologies"><div class="article-heading"><span>Полный справочник</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-typologies" aria-label="Скопировать ссылку на раздел «Типологии ЗСК»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h1 tabindex="-1">Типологии ЗСК</h1><p class="article-summary">Коды риска и их расшифровки из того же справочника, который использует бот.</p><div class="article-prose"><p>В актуальном справочнике — 51 код. Выберите группу, чтобы увидеть полные расшифровки. Названия кнопок сокращены для удобства.</p><p>Типологии поясняют характер риска, указанного в реестре. В карточке основной и дополнительные риски показываются отдельно; в хронологии — в соответствующем периоде.</p><p>Неизвестный код не скрывается и не получает выдуманного описания.</p></div><div class="risk-catalog"><details class="risk-group" id="risk-group-1"><summary><span>Прямое обналичивание</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-1-01" tabindex="-1"><dt>1.01</dt><dd>Прямое обналичивание через кассу банка</dd></div><div class="catalog-row" id="risk-1-02" tabindex="-1"><dt>1.02</dt><dd>Прямое обналичивание с корпкарт</dd></div><div class="catalog-row" id="risk-1-99" tabindex="-1"><dt>1.99</dt><dd>Прямое обналичивание (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-2"><summary><span>Вывод за рубеж: схемы</span><small>9</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-2-01" tabindex="-1"><dt>2.01</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за товары</dd></div><div class="catalog-row" id="risk-2-02" tabindex="-1"><dt>2.02</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за работы, услуги</dd></div><div class="catalog-row" id="risk-2-03" tabindex="-1"><dt>2.03</dt><dd>Схемный вывод денежных средств за рубеж (за ценные бумаги, векселя резидентов, не являющихся профучастниками рынка ценных бумаг)</dd></div><div class="catalog-row" id="risk-2-04" tabindex="-1"><dt>2.04</dt><dd>Схемный вывод денежных средств за рубеж (расчеты за недвижимое имущество)</dd></div><div class="catalog-row" id="risk-2-05" tabindex="-1"><dt>2.05</dt><dd>Схемный вывод денежных средств за рубеж через профучастников рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-2-06" tabindex="-1"><dt>2.06</dt><dd>Схемный вывод денежных средств за рубеж (судебные решения)</dd></div><div class="catalog-row" id="risk-2-07" tabindex="-1"><dt>2.07</dt><dd>Схемный вывод денежных средств за рубеж (корпоративные карты)</dd></div><div class="catalog-row" id="risk-2-08" tabindex="-1"><dt>2.08</dt><dd>Схемный вывод денежных средств за рубеж без постановки ВЭД контракта на учёт в уполномоченном банке</dd></div><div class="catalog-row" id="risk-2-99" tabindex="-1"><dt>2.99</dt><dd>Схемный вывод денежных средств за рубеж по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-3"><summary><span>Схемное обналичивание</span><small>8</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-3-01" tabindex="-1"><dt>3.01</dt><dd>Схемное обналичивание. Схема ЮЛ-ФЛ</dd></div><div class="catalog-row" id="risk-3-02" tabindex="-1"><dt>3.02</dt><dd>Схемное обналичивание. Схема ЮЛ-ИП</dd></div><div class="catalog-row" id="risk-3-03" tabindex="-1"><dt>3.03</dt><dd>Схемное обналичивание. Вексельные схемы</dd></div><div class="catalog-row" id="risk-3-04" tabindex="-1"><dt>3.04</dt><dd>Схемное обналичивание. ПУРЦБ</dd></div><div class="catalog-row" id="risk-3-05" tabindex="-1"><dt>3.05</dt><dd>Схемное обналичивание. Исполнительные документы</dd></div><div class="catalog-row" id="risk-3-06" tabindex="-1"><dt>3.06</dt><dd>Схемное обналичивание. Корпоративные карты</dd></div><div class="catalog-row" id="risk-3-07" tabindex="-1"><dt>3.07</dt><dd>Схемное обналичивание. Схема ЮЛ-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-3-99" tabindex="-1"><dt>3.99</dt><dd>Схемное обналичивание. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-4"><summary><span>Вывод за рубеж</span><small>1</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-4-01" tabindex="-1"><dt>4.01</dt><dd>Схемный вывод денежных средств за рубеж</dd></div></dl></details><details class="risk-group" id="risk-group-5"><summary><span>Наличная и экспортная выручка</span><small>7</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-5-01" tabindex="-1"><dt>5.01</dt><dd>Схемная покупка наличной выручки через торгово-розничное предприятие</dd></div><div class="catalog-row" id="risk-5-02" tabindex="-1"><dt>5.02</dt><dd>Схемная покупка наличной выручки (платежные агенты)</dd></div><div class="catalog-row" id="risk-5-03" tabindex="-1"><dt>5.03</dt><dd>Схемная покупка наличной выручки (корпкарты)</dd></div><div class="catalog-row" id="risk-5-04" tabindex="-1"><dt>5.04</dt><dd>Схемная продажа наличной выручки</dd></div><div class="catalog-row" id="risk-5-05" tabindex="-1"><dt>5.05</dt><dd>Схемная покупка экспортной выручки</dd></div><div class="catalog-row" id="risk-5-06" tabindex="-1"><dt>5.06</dt><dd>Схемная продажа экспортной выручки</dd></div><div class="catalog-row" id="risk-5-99" tabindex="-1"><dt>5.99</dt><dd>Схемная покупка наличной выручки по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-6"><summary><span>Теневой оборот</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-6-01" tabindex="-1"><dt>6.01</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;50%</dd></div><div class="catalog-row" id="risk-6-02" tabindex="-1"><dt>6.02</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;30% &lt;=50%</dd></div><div class="catalog-row" id="risk-6-03" tabindex="-1"><dt>6.03</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &lt;=30%</dd></div></dl></details><details class="risk-group" id="risk-group-7"><summary><span>Транзит и оптимизация</span><small>4</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-7-01" tabindex="-1"><dt>7.01</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере драгметаллов</dd></div><div class="catalog-row" id="risk-7-02" tabindex="-1"><dt>7.02</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере металлолома</dd></div><div class="catalog-row" id="risk-7-03" tabindex="-1"><dt>7.03</dt><dd>Транзит, направленный на оптимизацию через импорт товаров/услуг</dd></div><div class="catalog-row" id="risk-7-99" tabindex="-1"><dt>7.99</dt><dd>Транзит, направленный на оптимизацию по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-8"><summary><span>Подозрительные операции</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-8-01" tabindex="-1"><dt>8.01</dt><dd>Сомнительный транзит</dd></div><div class="catalog-row" id="risk-8-02" tabindex="-1"><dt>8.02</dt><dd>Схемный вывод денежных средств в теневой оборот</dd></div><div class="catalog-row" id="risk-8-99" tabindex="-1"><dt>8.99</dt><dd>Подозрительные операции (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-9"><summary><span>Операции по счетам ИП</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-9-01" tabindex="-1"><dt>9.01</dt><dd>Наличие подозрительных операции по счетам ИП. Схемное обналичивание. Схема ЮЛ-ИП-ФЛ</dd></div><div class="catalog-row" id="risk-9-02" tabindex="-1"><dt>9.02</dt><dd>Подозрительные операции по счетам ИП. ПТОВР обналичивание. Схема ИП-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-9-99" tabindex="-1"><dt>9.99</dt><dd>Подозрительные операции по счетам ИП. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-10"><summary><span>Иные признаки высокого риска</span><small>10</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-10-01" tabindex="-1"><dt>10.01</dt><dd>Иные признаки высокого риска. Высокий риск вовлечения клиентов в проведение подозрительных операций</dd></div><div class="catalog-row" id="risk-10-02" tabindex="-1"><dt>10.02</dt><dd>Иные признаки высокого риска. Признаки незаконного привлечения инвестиций на финансовом рынке</dd></div><div class="catalog-row" id="risk-10-03" tabindex="-1"><dt>10.03</dt><dd>Иные признаки высокого риска. Признаки нелегального кредитора</dd></div><div class="catalog-row" id="risk-10-04" tabindex="-1"><dt>10.04</dt><dd>Иные признаки высокого риска. Признаки нелегального профессионального участника рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-10-05" tabindex="-1"><dt>10.05</dt><dd>Иные признаки высокого риска. Признаки &quot;финансовой пирамиды&quot;</dd></div><div class="catalog-row" id="risk-10-06" tabindex="-1"><dt>10.06</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности на страховом рынке</dd></div><div class="catalog-row" id="risk-10-07" tabindex="-1"><dt>10.07</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности оператора инвестиционной платформы</dd></div><div class="catalog-row" id="risk-10-08" tabindex="-1"><dt>10.08</dt><dd>Иные признаки высокого риска. Расчеты участников теневого бизнеса с физическими лицами</dd></div><div class="catalog-row" id="risk-10-09" tabindex="-1"><dt>10.09</dt><dd>Иные признаки высокого риска. Вовлечение в нецелевое использование средств материнского (семейного) капитала</dd></div><div class="catalog-row" id="risk-10-99" tabindex="-1"><dt>10.99</dt><dd>Иные признаки высокого риска. Иные признаки</dd></div></dl></details></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><section class="knowledge-related" aria-labelledby="knowledge-related-title"><h2 id="knowledge-related-title">Связанные статьи</h2><div><a href="/knowledge/colors/"><span>Цвета и статусы</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/"><span>Даты и история</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/"><span>Отказы и основания</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="knowledge-cta" aria-labelledby="knowledge-cta-title"><div><h2 id="knowledge-cta-title">Прочитать отчёт по своему ИНН</h2><p>Откройте ZSK Risk в Telegram и отправьте ИНН организации или ИП</p></div><a class="button primary" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-price-link" href="/#pricing">Тарифы и лимиты</a></section></div></div><div class="copy-status" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="wrap knowledge-page-footer"><nav aria-label="Ссылки внизу страницы"><a href="/">ZSK Risk</a><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Поддержка <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav><p>Сведения помогают разобраться в отчёте. Цвет статуса не заменяет оценку контрагента.</p></footer>
+  </body>
+</html>

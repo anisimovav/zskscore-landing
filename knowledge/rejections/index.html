@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <script>// Inlined in both document heads so the first frame uses the right palette.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const key = "zsk-theme";
+  const valid = (value) => value === "light" || value === "dark";
+  const preview = () => new URLSearchParams(location.search).get("theme");
+  let preference;
+  let button;
+  let links = [];
+
+  function readPreference() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Storage can be disabled. The button still works for this page.
+    }
+  }
+
+  function apply() {
+    const requested = preview();
+    const explicit = valid(requested) ? requested : preference;
+    const light = valid(explicit) ? explicit === "light" : media.matches;
+    root.dataset.theme = light ? "light" : "dark";
+    meta.content = light ? "#f7f9fd" : "#040a16";
+    if (!button) return;
+    button.title = light ? "Включить тёмную тему" : "Включить светлую тему";
+    button.setAttribute("aria-label", button.title);
+    for (const [link, href] of links) {
+      const url = new URL(href, location.origin);
+      if (valid(requested)) url.searchParams.set("theme", requested);
+      link.setAttribute(
+        "href",
+        valid(requested) ? url.pathname + url.search + url.hash : href,
+      );
+    }
+  }
+
+  readPreference();
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".theme-toggle");
+    links = Array.from(
+      document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/offer/"], a[href^="/knowledge/"]'),
+      (link) => [link, link.getAttribute("href")],
+    );
+    apply();
+    button.addEventListener("click", () => {
+      preference = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // Keep the choice in memory.
+      }
+      if (valid(preview())) {
+        const url = new URL(location.href);
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  window.addEventListener("popstate", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      readPreference();
+      apply();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      readPreference();
+      apply();
+    }
+  });
+})();
+</script>
+    <title>Отказы: коды причин и устранение оснований — ZSK Risk</title>
+    <meta name="description" content="Причины отказов и служебные типы записей в отчёте ZSK Risk. Коды оснований, подтверждённое устранение и ограничения доступных сведений." />
+    
+    <link rel="canonical" href="https://zskscore.ru/knowledge/rejections/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ZSK Risk" />
+    <meta property="og:url" content="https://zskscore.ru/knowledge/rejections/" />
+    <meta property="og:title" content="Отказы: коды причин и устранение оснований — ZSK Risk" />
+    <meta property="og:description" content="Причины отказов и служебные типы записей в отчёте ZSK Risk. Коды оснований, подтверждённое устранение и ограничения доступных сведений." />
+    <meta property="og:image" content="https://zskscore.ru/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Отказы: коды причин и устранение оснований — ZSK Risk" />
+    <meta name="twitter:description" content="Причины отказов и служебные типы записей в отчёте ZSK Risk. Коды оснований, подтверждённое устранение и ограничения доступных сведений." />
+    <meta name="twitter:image" content="https://zskscore.ru/social-preview.png" />
+    <meta name="twitter:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zskscore.ru/#website","url":"https://zskscore.ru/","name":"ZSK Risk","alternateName":"ZSK Score Bot","inLanguage":"ru"},{"@type":"WebPage","@id":"https://zskscore.ru/knowledge/rejections/#webpage","url":"https://zskscore.ru/knowledge/rejections/","name":"Отказы: коды причин и устранение оснований — ZSK Risk","description":"Причины отказов и служебные типы записей в отчёте ZSK Risk. Коды оснований, подтверждённое устранение и ограничения доступных сведений.","inLanguage":"ru","isPartOf":{"@id":"https://zskscore.ru/#website"},"breadcrumb":{"@id":"https://zskscore.ru/knowledge/rejections/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://zskscore.ru/knowledge/rejections/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zskscore.ru/"},{"@type":"ListItem","position":2,"name":"База знаний","item":"https://zskscore.ru/knowledge/"},{"@type":"ListItem","position":3,"name":"Отказы и основания","item":"https://zskscore.ru/knowledge/rejections/"}]}]}</script>
+    <link rel="stylesheet" href="/assets/analytics-BDgM6x1F.css" />
+    <link rel="stylesheet" href="/assets/knowledge-CqUvrJc6.css" />
+    <link rel="modulepreload" href="/assets/analytics-BqTNYz20.js" />
+    <script type="module" src="/assets/knowledge-Jcv9PNMg.js"></script>
+    <noscript><style>.js-only{display:none!important}</style></noscript>
+  </head>
+  <body class="knowledge-page knowledge-topic-page">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="site-header knowledge-page-header"><div class="wrap knowledge-header-inner">
+      <a class="brand" href="/" aria-label="ZSK Risk — на главную"><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span>ZSK <span class="brand-risk">Risk</span></span></a>
+      <a class="knowledge-header-home" href="/">На главную</a>
+      <a class="knowledge-header-bot" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">
+  <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3" />
+    <path
+      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+    />
+  </svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z" />
+  </svg>
+</button>
+
+    </div></header>
+    <main class="wrap knowledge-page-main" id="main">
+      <nav class="knowledge-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/knowledge/">База знаний</a></li><li><span aria-current="page">Отказы и основания</span></li></ol></nav>
+      <details class="knowledge-mobile-nav"><summary>Все разделы базы знаний <svg aria-hidden="true"><use href="#arrow"/></svg></summary><nav aria-label="Разделы базы знаний"><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/" aria-current="page">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></details><div class="knowledge-page-layout"><aside class="knowledge-page-sidebar"><nav aria-label="Разделы базы знаний"><a class="knowledge-all-link" href="/knowledge/">База знаний</a><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/" aria-current="page">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-offer-link" href="/offer/">Оферта и условия <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></aside><div class="knowledge-page-reader"><article class="knowledge-article" id="knowledge-rejections" data-topic="rejections"><div class="article-heading"><span>Отдельный источник сигналов</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-rejections" aria-label="Скопировать ссылку на раздел «Отказы и основания»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h1 tabindex="-1">Отказы и основания</h1><p class="article-summary">Причины отказов, служебные типы записей и подтверждённое устранение оснований.</p><div class="article-prose"><p>Сразу под заголовком «Отказы» показаны записи без подтвержденной отметки об устранении оснований. Это не означает, что отказ действует сегодня.<br>Основания устранены: исходный отказ сохранен в истории вместе с датой связанного сообщения.</p><p>Дата рядом с отказом — дата решения, а не загрузки данных. После «устранено» указана дата сообщения. Она не обязательно совпадает с датой фактического устранения оснований. В каждом списке видно до 10 последних отказов и количество более ранних.</p><p>Отказы учитываются отдельно от цвета ЗСК: зеленый статус может сочетаться с историческими отказами. Историческая запись сама по себе не доказывает, что ее основания сохраняются сегодня.</p><p>Код причины отказа и служебный тип записи — разные поля. Подробнее о типах записей — ниже.</p><p>Это тип сообщения в источнике, не причина отказа и не цвет ЗСК. Если запись типа 5 однозначно связана с исходным отказом, он показывается в разделе «Основания устранены». Запись типа 5 без подтвержденной связи не создает самостоятельный отказ. Другие служебные типы не считаются сообщениями об устранении оснований.</p></div><div class="rejection-catalog"><h2>Коды причин отказов</h2><dl><div class="catalog-row" id="rejection-03" tabindex="-1"><dt>03</dt><dd>Отказ в заключении договора</dd></div><div class="catalog-row" id="rejection-07" tabindex="-1"><dt>07</dt><dd>Не представлены обязательные документы</dd></div><div class="catalog-row" id="rejection-08" tabindex="-1"><dt>08</dt><dd>Отказ в совершении сомнительной операции</dd></div><div class="catalog-row" id="rejection-09" tabindex="-1"><dt>09</dt><dd>Расторжение договора</dd></div><div class="catalog-row" id="rejection-80" tabindex="-1"><dt>80</dt><dd>Подозрение на терроризм</dd></div></dl><h2>Служебные типы записей</h2><p class="catalog-intro">Тип сообщения и причина отказа — разные поля.</p><dl><div class="catalog-row" id="rejection-status-1" tabindex="-1"><dt>1</dt><dd>Первичное направление информации</dd></div><div class="catalog-row" id="rejection-status-2" tabindex="-1"><dt>2</dt><dd>исправленная запись, которая ранее отправлялась с цифрой &quot;1&quot; (первичное направление), но внутри сообщения были ошибки и Росфинмониторинг отверг эту запись, а потом банк или НФО направили исправленное сообщение с цифрой &quot;2&quot;</dd></div><div class="catalog-row" id="rejection-status-4" tabindex="-1"><dt>4</dt><dd>Удаление ранее направленной ошибочной информации</dd></div><div class="catalog-row" id="rejection-status-5" tabindex="-1"><dt>5</dt><dd>Устранены основания, по которым ранее было принято решение об отказе</dd></div><div class="catalog-row" id="rejection-status-6" tabindex="-1"><dt>6</dt><dd>Межведомственная комиссия признала основания для отказа отсутствующими</dd></div><div class="catalog-row" id="rejection-status-7" tabindex="-1"><dt>7</dt><dd>Суд отменил ранее принятое решение об отказе</dd></div><div class="catalog-row" id="rejection-status-8" tabindex="-1"><dt>8</dt><dd>Отсутствуют основания для расторжения счета после судебной отмены связанного отказа</dd></div></dl></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><section class="knowledge-related" aria-labelledby="knowledge-related-title"><h2 id="knowledge-related-title">Связанные статьи</h2><div><a href="/knowledge/colors/"><span>Цвета и статусы</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/"><span>Даты и история</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/"><span>Данные и поддержка</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="knowledge-cta" aria-labelledby="knowledge-cta-title"><div><h2 id="knowledge-cta-title">Прочитать отчёт по своему ИНН</h2><p>Откройте ZSK Risk в Telegram и отправьте ИНН организации или ИП</p></div><a class="button primary" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-price-link" href="/#pricing">Тарифы и лимиты</a></section></div></div><div class="copy-status" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="wrap knowledge-page-footer"><nav aria-label="Ссылки внизу страницы"><a href="/">ZSK Risk</a><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Поддержка <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav><p>Сведения помогают разобраться в отчёте. Цвет статуса не заменяет оценку контрагента.</p></footer>
+  </body>
+</html>

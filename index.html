@@ -4,38 +4,118 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#040a16" />
-    <title>ZSK Risk — проверка контрагентов, тарифы и база знаний</title>
+    <script>
+// Inlined in both document heads so the first frame uses the right palette.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const key = "zsk-theme";
+  const valid = (value) => value === "light" || value === "dark";
+  const preview = () => new URLSearchParams(location.search).get("theme");
+  let preference;
+  let button;
+  let links = [];
+
+  function readPreference() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Storage can be disabled. The button still works for this page.
+    }
+  }
+
+  function apply() {
+    const requested = preview();
+    const explicit = valid(requested) ? requested : preference;
+    const light = valid(explicit) ? explicit === "light" : media.matches;
+    root.dataset.theme = light ? "light" : "dark";
+    meta.content = light ? "#f7f9fd" : "#040a16";
+    if (!button) return;
+    button.title = light ? "Включить тёмную тему" : "Включить светлую тему";
+    button.setAttribute("aria-label", button.title);
+    for (const [link, href] of links) {
+      const url = new URL(href, location.origin);
+      if (valid(requested)) url.searchParams.set("theme", requested);
+      link.setAttribute(
+        "href",
+        valid(requested) ? url.pathname + url.search + url.hash : href,
+      );
+    }
+  }
+
+  readPreference();
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".theme-toggle");
+    links = Array.from(
+      document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/offer/"], a[href^="/knowledge/"]'),
+      (link) => [link, link.getAttribute("href")],
+    );
+    apply();
+    button.addEventListener("click", () => {
+      preference = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // Keep the choice in memory.
+      }
+      if (valid(preview())) {
+        const url = new URL(location.href);
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  window.addEventListener("popstate", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      readPreference();
+      apply();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      readPreference();
+      apply();
+    }
+  });
+})();
+</script>
+    <title>Проверка контрагентов по ИНН в Telegram — ZSK Risk</title>
+    <meta name="description" content="Проверяйте организации и ИП по ИНН в Telegram: статусы ЗСК, историю рисков, типологии и сведения об отказах. Примеры отчётов, мониторинг, тарифы и инструкции ZSK Risk." />
+    <meta name="yandex-verification" content="634dd81df8a97536" />
+    <meta name="google-site-verification" content="nM0hUmVjxqCR_FbjO0wBLSrMo_F5_-Kt_jmYq3cG0pU" />
     <link rel="canonical" href="https://zskscore.ru/" />
-    <meta
-      name="description"
-      content="Проверка организаций и ИП по ИНН в Telegram: ЗСК, история рисков, типологии и отказы. Проверка 100 ₽, абонемент 1 000 ₽. Полная база знаний @zskscorebot."
-    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="ZSK Risk" />
     <meta property="og:url" content="https://zskscore.ru/" />
-    <meta
-      property="og:title"
-      content="ZSK Risk — проверка контрагентов по ИНН"
-    />
-    <meta
-      property="og:description"
-      content="Проверьте контрагента в Telegram. Статус ЗСК, история рисков, отказы и мониторинг. Тарифы и полная база знаний."
-    />
+    <meta property="og:title" content="Проверка контрагентов по ИНН в Telegram — ZSK Risk" />
+    <meta property="og:description" content="Проверяйте организации и ИП по ИНН в Telegram: статусы ЗСК, историю рисков, типологии и сведения об отказах. Примеры отчётов, мониторинг, тарифы и инструкции ZSK Risk." />
     <meta property="og:image" content="https://zskscore.ru/social-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="ZSK Risk: проверка контрагентов по ИНН в Telegram"
-    />
+    <meta property="og:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/brand-logo.png" type="image/png" />
+    <meta name="twitter:title" content="Проверка контрагентов по ИНН в Telegram — ZSK Risk" />
+    <meta name="twitter:description" content="Проверяйте организации и ИП по ИНН в Telegram: статусы ЗСК, историю рисков, типологии и сведения об отказах. Примеры отчётов, мониторинг, тарифы и инструкции ZSK Risk." />
+    <meta name="twitter:image" content="https://zskscore.ru/social-preview.png" />
+    <meta name="twitter:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zskscore.ru/#website","url":"https://zskscore.ru/","name":"ZSK Risk","alternateName":"ZSK Score Bot","inLanguage":"ru"},{"@type":"WebPage","@id":"https://zskscore.ru/#webpage","url":"https://zskscore.ru/","name":"Проверка контрагентов по ИНН в Telegram — ZSK Risk","description":"Проверяйте организации и ИП по ИНН в Telegram: статусы ЗСК, историю рисков, типологии и сведения об отказах. Примеры отчётов, мониторинг, тарифы и инструкции ZSK Risk.","inLanguage":"ru","isPartOf":{"@id":"https://zskscore.ru/#website"}}]}</script>
     <noscript
-      ><style>.js-only{display:none!important}.report-panel[hidden],.knowledge-article[hidden]{display:block!important}.knowledge-article{margin-bottom:48px}.knowledge-nav{display:none}.reader-content{grid-column:1/-1}</style></noscript
+      ><style>.js-only{display:none!important}.static-summary,.report-example[hidden],.report-panel[hidden],.knowledge-article[hidden]{display:block!important}.knowledge-article{margin-bottom:48px}.knowledge-nav{display:none}.reader-content{grid-column:1/-1}</style></noscript
     >
-    <script type="module" crossorigin src="/assets/main-DcdygS3y.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/style-C0TGKPLx.css">
+    <script type="module" crossorigin src="/assets/main-DoYBCWjs.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="/assets/analytics-BqTNYz20.js">
+    <link rel="stylesheet" crossorigin href="/assets/analytics-BDgM6x1F.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-3pwTZpxu.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -72,7 +152,7 @@
     <header class="site-header">
       <div class="wrap header-content">
         <a class="brand" href="#" title="На главную"
-          ><img src="/brand-logo.png" width="46" height="46" alt="" /><span
+          ><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span
             >ZSK <span class="brand-risk">Risk</span></span
           ></a
         >
@@ -88,6 +168,18 @@
           ><svg aria-hidden="true"><use href="#telegram" /></svg
           ><span>Открыть бота</span></a
         >
+        <button type="button" class="theme-toggle" aria-label="Переключить тему">
+  <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3" />
+    <path
+      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+    />
+  </svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z" />
+  </svg>
+</button>
+
         <button
           class="menu-toggle js-only"
           aria-label="Открыть меню"
@@ -131,13 +223,24 @@
           </p>
         </div>
         <div class="hero-brand">
-          <img
-            src="/brand-logo.png"
-            width="1254"
-            height="1254"
-            alt="Логотип ZSK Risk со светофором риска и знаком Telegram"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              media="(min-width: 581px)"
+              type="image/webp"
+              srcset="/brand-logo-480.webp 480w, /brand-logo-768.webp 768w, /brand-logo.webp 1254w"
+              sizes="(min-width: 1392px) 459px, (min-width: 1101px) calc(37.04vw - 57.04px), (min-width: 801px) calc(37.04vw - 52.59px), calc(37.74vw - 26.79px)"
+            />
+            <img
+              src="/brand-logo-96.webp"
+              srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w"
+              sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px"
+              width="1254"
+              height="1254"
+              alt="Логотип ZSK Risk со светофором риска и знаком Telegram"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
       </section>
 
@@ -147,204 +250,298 @@
         aria-labelledby="report-title"
       >
         <div class="section-opening">
-          <h2 id="report-title">Что покажет<br />проверка контрагента</h2>
+          <h2 id="report-title">Один ИНН —<br />подробный отчёт</h2>
           <p>
-            Бот собирает доступные сведения в карточку. Важен и текущий цвет, и
-            то, что происходило с компанией раньше.
+            Реквизиты, факторы для проверки, статус ЗСК, история риска и отказы —
+            в одном ответе в Telegram. Каждый раздел помогает разобраться в своей части проверки.
           </p>
         </div>
-        <div class="report-workbench">
-          <div class="report-guide">
-            <p class="guide-label">Разберём отчёт</p>
-            <div
-              class="report-tabs js-only"
-              role="tablist"
-              aria-label="Разделы учебного отчёта"
-              aria-orientation="vertical"
-            >
-              <button
-                role="tab"
-                id="tab-status"
-                aria-controls="panel-status"
-                aria-selected="true"
-                data-report-tab="status"
-              >
-                <span>Текущий статус</span
-                ><small>Что известно на дату реестра</small
-                ><svg aria-hidden="true"><use href="#arrow" /></svg>
-              </button>
-              <button
-                role="tab"
-                id="tab-history"
-                aria-controls="panel-history"
-                aria-selected="false"
-                tabindex="-1"
-                data-report-tab="history"
-              >
-                <span>История риска</span><small>Когда и как менялся цвет</small
-                ><svg aria-hidden="true"><use href="#arrow" /></svg>
-              </button>
-              <button
-                role="tab"
-                id="tab-rejections"
-                aria-controls="panel-rejections"
-                aria-selected="false"
-                tabindex="-1"
-                data-report-tab="rejections"
-              >
-                <span>Отказы</span><small>Причины и устранение оснований</small
-                ><svg aria-hidden="true"><use href="#arrow" /></svg>
-              </button>
-            </div>
-            <p class="demo-disclaimer">
-              Учебный пример на вымышленных данных. Он показывает, как читать
-              отчёт, и не относится к реальной компании.
-            </p>
-          </div>
-          <div class="report-document">
-            <div class="document-heading">
-              <div>
-                <span class="document-kind">Организация</span>
-                <h3>ООО «Меридиан»</h3>
-              </div>
-              <span class="example-stamp">Пример</span>
-            </div>
-            <section
-              class="report-panel"
-              id="panel-status"
-              role="tabpanel"
-              aria-labelledby="tab-status"
-              tabindex="0"
-            >
-              <div class="status-result">
-                <span class="status-circle green"></span>
-                <div>
-                  <h4>Зелёный статус</h4>
-                  <p>
-                    Запись отсутствует в актуальном загруженном реестре ЗСК.
-                  </p>
-                </div>
-              </div>
-              <dl class="document-facts">
-                <div>
-                  <dt>Статус организации</dt>
-                  <dd>Действующая</dd>
-                </div>
-                <div>
-                  <dt>Дата реестра</dt>
-                  <dd>30.11.2026 <small>(пример)</small></dd>
-                </div>
-                <div>
-                  <dt>Типологии текущего риска</dt>
-                  <dd>Не указаны</dd>
-                </div>
-                <div>
-                  <dt>История риска</dt>
-                  <dd>Есть более ранние записи</dd>
-                </div>
-              </dl>
-              <div class="document-note">
-                <strong>Зелёный не значит «рисков нет».</strong>
-                <p>
-                  Это состояние в выбранном срезе. Посмотрите историю: компания
-                  могла фигурировать в реестре раньше.
-                </p>
-                <button
-                  class="inline-action js-only"
-                  data-open-report="history"
-                >
-                  Посмотреть историю этого примера
-                  <svg aria-hidden="true"><use href="#arrow" /></svg>
-                </button>
-              </div>
-            </section>
-            <section
-              class="report-panel"
-              id="panel-history"
-              role="tabpanel"
-              aria-labelledby="tab-history"
-              tabindex="0"
-              hidden
-            >
-              <div class="history-heading">
-                <h4>История изменения<br />статуса риска</h4>
-                <span>2026<br />учебный пример</span>
-              </div>
-              <div
-                class="month-chart"
-                role="img"
-                aria-label="В примере январь и февраль жёлтые, март и апрель оранжевые, май–ноябрь зелёные"
-              >
-                <span><i class="yellow"></i>Янв</span
-                ><span><i class="yellow"></i>Фев</span
-                ><span><i class="orange"></i>Мар</span
-                ><span><i class="orange"></i>Апр</span
-                ><span><i class="green"></i>Май</span
-                ><span><i class="green"></i>Июн</span
-                ><span><i class="green"></i>Июл</span
-                ><span><i class="green"></i>Авг</span
-                ><span><i class="green"></i>Сен</span
-                ><span><i class="green"></i>Окт</span
-                ><span><i class="green"></i>Ноя</span>
-              </div>
-              <div class="history-periods">
-                <div>
-                  <span class="small-dot orange"></span>
-                  <p>
-                    <strong>Март — апрель</strong><br />Жёлтый уровень с
-                    типологией
-                    <a href="#risk-8-01">8.01 — «Сомнительный транзит»</a>.
-                  </p>
-                </div>
-                <div>
-                  <span class="small-dot green"></span>
-                  <p>
-                    <strong>С мая</strong><br />Возврат к зелёному по доступным
-                    срезам реестра.
-                  </p>
-                </div>
-              </div>
-              <p class="document-caption">
-                За прошедший месяц показывается худший цвет. За последний месяц
-                реестра — последний известный.
-              </p>
-            </section>
-            <section
-              class="report-panel"
-              id="panel-rejections"
-              role="tabpanel"
-              aria-labelledby="tab-rejections"
-              tabindex="0"
-              hidden
-            >
-              <h4>Сведения об отказах<br />отдельно от цвета ЗСК</h4>
-              <div class="rejection-record">
-                <span class="resolved-label">Основания устранены</span>
-                <h5>Отказ в совершении сомнительной операции</h5>
-                <dl class="document-facts">
-                  <div>
-                    <dt>Код причины</dt>
-                    <dd><a href="#rejection-08">08</a></dd>
-                  </div>
-                  <div>
-                    <dt>Дата решения</dt>
-                    <dd>12.02.2026</dd>
-                  </div>
-                  <div>
-                    <dt>Сообщение об устранении</dt>
-                    <dd>18.02.2026</dd>
-                  </div>
-                </dl>
-              </div>
-              <p class="document-caption">
-                Отметка появляется при подтверждённой связи с исходным отказом.
-                Историческая запись сама по себе не означает, что основания
-                сохраняются сегодня.
-              </p>
-            </section>
-            <div class="document-bottom">
-              <span class="brand-tiny">ZSK Risk</span
-              ><a href="#knowledge-dates">Как читать даты в отчёте</a>
+        <div class="report-example-intro">
+          <p>Посмотрите на три разные ситуации</p>
+          <span>В каждом примере — все разделы отчёта</span>
+        </div>
+        <div class="report-choices js-only" role="group" aria-label="Выбрать пример отчёта" data-nosnippet><button type="button" data-report-example="2" aria-pressed="true"><span class="report-choice-status"><i class="small-dot red" aria-hidden="true"></i>Красный статус</span><strong>ООО «Северный мыс»</strong><svg aria-hidden="true"><use href="#check"/></svg></button><button type="button" data-report-example="1" aria-pressed="false"><span class="report-choice-status"><i class="small-dot yellow" aria-hidden="true"></i>Жёлтый статус</span><strong>ООО «Янтарный берег»</strong><svg aria-hidden="true"><use href="#check"/></svg></button><button type="button" data-report-example="0" aria-pressed="false"><span class="report-choice-status"><i class="small-dot green" aria-hidden="true"></i>Зелёный статус</span><strong>ООО «Меридиан»</strong><svg aria-hidden="true"><use href="#check"/></svg></button></div>
+        <div class="report-layout">
+          <aside class="report-outline">
+            <p class="report-outline-label">Внутри одного отчёта</p>
+            <nav aria-label="Содержание примера отчёта"><a href="#example-2-company" data-report-section="company" aria-current="location"><span class="report-outline-number" aria-hidden="true">01</span><span><strong>О компании</strong><small>Реквизиты и факторы для проверки</small></span></a><a href="#example-2-status" data-report-section="status"><span class="report-outline-number" aria-hidden="true">02</span><span><strong>Статус ЗСК</strong><small>Цвет, типологии и ключевые даты</small></span></a><a href="#example-2-history" data-report-section="history"><span class="report-outline-number" aria-hidden="true">03</span><span><strong>История риска</strong><small>Изменения и периоды по месяцам</small></span></a><a href="#example-2-rejections" data-report-section="rejections"><span class="report-outline-number" aria-hidden="true">04</span><span><strong>Отказы</strong><small>Причины и устранение оснований</small></span></a><a href="#example-2-reading" data-report-section="reading"><span class="report-outline-number" aria-hidden="true">05</span><span><strong>Как читать результат</strong><small>На что обратить внимание</small></span></a></nav>
+            <a class="report-outline-cta" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Проверить свой ИНН <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+          </aside>
+          <div class="report-sheet" data-nosnippet>
+            <div class="report-sheet-header"><span>ZSK Risk</span><span>Отчёт по контрагенту</span></div>
+            <p class="visually-hidden" role="status" aria-live="polite" data-report-announcement></p>
+            <article class="report-example" data-example="meridian" aria-labelledby="company-0" hidden>
+    <div class="report-identity">
+      <span class="example-color">
+        <span class="small-dot green" aria-hidden="true"></span>
+        Зелёный статус
+      </span>
+      <h3 id="company-0">ООО «Меридиан»</h3>
+    </div>
+    <section class="report-part report-part--company" data-section="company"
+      id="example-0-company" tabindex="-1" aria-labelledby="example-0-company-title">
+      <div class="r-section-heading"><span aria-hidden="true">01</span><h4 id="example-0-company-title">Карточка компании</h4></div>
+      <dl class="document-facts r-company-facts">
+    <div><dt>ИНН организации</dt><dd><code>XXXXXXXXXX</code></dd></div>
+    <div><dt>Наименование</dt><dd>ООО «Меридиан»</dd></div>
+    <div><dt>Дата создания</dt><dd><time datetime="2018-04-12">12.04.2018</time></dd></div>
+    <div><dt>Основной ОКВЭД</dt><dd>46.90 · Торговля оптовая неспециализированная</dd></div>
+  </dl>
+  <div class="r-checks">
+    <h5>Факторы благонадёжности</h5>
+    <ul><li>Статус компании: действующая</li><li>Организация существует более 2 лет</li></ul>
+  </div>
+    </section><section class="report-part report-part--status" data-section="status"
+      id="example-0-status" tabindex="-1" aria-labelledby="example-0-status-title">
+      <div class="r-section-heading"><span aria-hidden="true">02</span><h4 id="example-0-status-title">Статус и основные вехи</h4></div>
+      <div class="status-result">
+    <span class="status-circle green" aria-hidden="true"></span>
+    <div><strong class="r-status-title">Зелёный статус</strong><p>В реестре ЗСК на выбранную дату записи об организации нет.</p></div>
+  </div>
+  <dl class="document-facts">
+    <div><dt>Дата реестра ЗСК</dt><dd><time datetime="2026-11-30">30.11.2026</time></dd></div>
+    <div><dt>Первая дата риска</dt><dd><time datetime="2026-01-01">01.01.2026</time></dd></div>
+    <div><dt>Дата текущего статуса</dt><dd><time datetime="2026-05-01">01.05.2026</time></dd></div>
+    <div><dt>Типологии текущего риска</dt><dd>Не указаны</dd></div>
+    <div><dt>История риска</dt><dd>Жёлтый → Оранжевый → Зелёный</dd></div>
+    <div><dt>Отказы</dt><dd>
+      <a class="inline-action" href="#example-0-rejections">1 отказ · основания устранены
+        <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </a>
+    </dd></div>
+  </dl>
+  <p class="document-caption">Дата реестра — дата среза, а не время запроса. Первая дата риска — самая ранняя известная дата в доступной истории.</p>
+    </section><section class="report-part report-part--history" data-section="history"
+      id="example-0-history" tabindex="-1" aria-labelledby="example-0-history-title">
+      <div class="r-section-heading"><span aria-hidden="true">03</span><h4 id="example-0-history-title">История ЗСК</h4></div>
+      <div class="history-heading">
+    <h5>История изменения цвета</h5>
+    <span>2026</span>
+  </div>
+  <div class="month-chart" role="img" aria-label="Январь — февраль — жёлтый. Март — апрель — оранжевый. Май — ноябрь — зелёный"><span><i class="yellow"></i>Янв</span><span><i class="yellow"></i>Фев</span><span><i class="orange"></i>Мар</span><span><i class="orange"></i>Апр</span><span><i class="green"></i>Май</span><span><i class="green"></i>Июн</span><span><i class="green"></i>Июл</span><span><i class="green"></i>Авг</span><span><i class="green"></i>Сен</span><span><i class="green"></i>Окт</span><span><i class="green"></i>Ноя</span></div>
+  <div class="history-periods">
+    <div>
+      <span class="small-dot yellow" aria-hidden="true"></span>
+      <p><strong>Январь — февраль</strong><br />Жёлтый статус без типологий.</p>
+    </div><div>
+      <span class="small-dot orange" aria-hidden="true"></span>
+      <p><strong>Март — апрель</strong><br />Жёлтый уровень с типологией <a href="#risk-8-01">8.01 — «Сомнительный транзит»</a>.</p>
+    </div><div>
+      <span class="small-dot green" aria-hidden="true"></span>
+      <p><strong>Май — ноябрь</strong><br />Запись об организации исчезла из реестра.</p>
+    </div>
+  </div>
+  <p class="document-caption">Один квадрат — один месяц. За прошедший месяц показывается худший цвет. За последний месяц реестра — последний известный.</p>
+    </section><section class="report-part report-part--rejections" data-section="rejections"
+      id="example-0-rejections" tabindex="-1" aria-labelledby="example-0-rejections-title">
+      <div class="r-section-heading"><span aria-hidden="true">04</span><h4 id="example-0-rejections-title">Сведения об отказах</h4></div>
+      <div class="rejection-record resolved">
+      <div class="rejection-summary">
+        <span class="resolved-label">Основания устранены</span>
+        <a href="#rejection-08" aria-label="Код причины 08">Код 08</a>
+      </div>
+      <h5>Отказ в совершении сомнительной операции</h5>
+      <dl class="document-facts">
+        <div><dt>Дата решения</dt><dd>12.02.2026</dd></div>
+        <div><dt>Сообщение об устранении</dt><dd>18.02.2026</dd></div>
+      </dl>
+    </div>
+    <p class="document-caption">18 февраля поступило сообщение об устранении оснований. Сам отказ остался в истории компании.</p>
+    </section><section class="report-part report-part--reading" data-section="reading"
+      id="example-0-reading" tabindex="-1" aria-labelledby="example-0-reading-title">
+      <div class="r-section-heading"><span aria-hidden="true">05</span><h4 id="example-0-reading-title">Как читать этот пример</h4></div>
+      <div class="document-note">
+    <strong>Зелёный не значит «рисков нет»</strong><p>Сейчас записи в реестре нет, но весной у компании был оранжевый статус. В истории также сохранился февральский отказ.</p>
+    <a class="inline-action" href="#example-0-history">Вернуться к истории этого примера <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+  </div>
+  <p class="document-caption">Зелёный статус не гарантирует благонадёжность. Отказ без отметки об устранении не обязательно действует сегодня; дата сообщения об устранении может отличаться от даты фактического устранения оснований.</p>
+  <p class="document-caption">Состав реального отчёта зависит от доступных сведений. Отчёт помогает оценить контрагента, но не гарантирует отсутствие рисков.</p>
+    </section>
+  </article><article class="report-example" data-example="amber" aria-labelledby="company-1" hidden>
+    <div class="report-identity">
+      <span class="example-color">
+        <span class="small-dot yellow" aria-hidden="true"></span>
+        Жёлтый статус
+      </span>
+      <h3 id="company-1">ООО «Янтарный берег»</h3>
+    </div>
+    <section class="report-part report-part--company" data-section="company"
+      id="example-1-company" tabindex="-1" aria-labelledby="example-1-company-title">
+      <div class="r-section-heading"><span aria-hidden="true">01</span><h4 id="example-1-company-title">Карточка компании</h4></div>
+      <dl class="document-facts r-company-facts">
+    <div><dt>ИНН организации</dt><dd><code>XXXXXXXXXX</code></dd></div>
+    <div><dt>Наименование</dt><dd>ООО «Янтарный берег»</dd></div>
+    <div><dt>Дата создания</dt><dd><time datetime="2018-04-12">12.04.2018</time></dd></div>
+    <div><dt>Основной ОКВЭД</dt><dd>46.90 · Торговля оптовая неспециализированная</dd></div>
+  </dl>
+  <div class="r-checks">
+    <h5>Факторы благонадёжности</h5>
+    <ul><li>Статус компании: действующая</li><li>Организация существует более 2 лет</li></ul>
+  </div>
+    </section><section class="report-part report-part--status" data-section="status"
+      id="example-1-status" tabindex="-1" aria-labelledby="example-1-status-title">
+      <div class="r-section-heading"><span aria-hidden="true">02</span><h4 id="example-1-status-title">Статус и основные вехи</h4></div>
+      <div class="status-result">
+    <span class="status-circle yellow" aria-hidden="true"></span>
+    <div><strong class="r-status-title">Жёлтый статус</strong><p>В реестре ЗСК указан жёлтый уровень риска без типологий.</p></div>
+  </div>
+  <dl class="document-facts">
+    <div><dt>Дата реестра ЗСК</dt><dd><time datetime="2026-11-30">30.11.2026</time></dd></div>
+    <div><dt>Первая дата риска</dt><dd><time datetime="2026-10-01">01.10.2026</time></dd></div>
+    <div><dt>Дата текущего статуса</dt><dd><time datetime="2026-10-01">01.10.2026</time></dd></div>
+    <div><dt>Типологии текущего риска</dt><dd>Не указаны</dd></div>
+    <div><dt>История риска</dt><dd>Зелёный → Жёлтый</dd></div>
+    <div><dt>Отказы</dt><dd>
+      <a class="inline-action" href="#example-1-rejections">1 отказ · нет отметки об устранении
+        <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </a>
+    </dd></div>
+  </dl>
+  <p class="document-caption">Дата реестра — дата среза, а не время запроса. Первая дата риска — самая ранняя известная дата в доступной истории.</p>
+    </section><section class="report-part report-part--history" data-section="history"
+      id="example-1-history" tabindex="-1" aria-labelledby="example-1-history-title">
+      <div class="r-section-heading"><span aria-hidden="true">03</span><h4 id="example-1-history-title">История ЗСК</h4></div>
+      <div class="history-heading">
+    <h5>История изменения цвета</h5>
+    <span>2026</span>
+  </div>
+  <div class="month-chart" role="img" aria-label="Январь — сентябрь — зелёный. Октябрь — ноябрь — жёлтый"><span><i class="green"></i>Янв</span><span><i class="green"></i>Фев</span><span><i class="green"></i>Мар</span><span><i class="green"></i>Апр</span><span><i class="green"></i>Май</span><span><i class="green"></i>Июн</span><span><i class="green"></i>Июл</span><span><i class="green"></i>Авг</span><span><i class="green"></i>Сен</span><span><i class="yellow"></i>Окт</span><span><i class="yellow"></i>Ноя</span></div>
+  <div class="history-periods">
+    <div>
+      <span class="small-dot green" aria-hidden="true"></span>
+      <p><strong>Январь — сентябрь</strong><br />В доступных срезах реестра записи об организации нет.</p>
+    </div><div>
+      <span class="small-dot yellow" aria-hidden="true"></span>
+      <p><strong>Октябрь — ноябрь</strong><br />Появилась запись о жёлтом уровне риска. Типологии не указаны.</p>
+    </div>
+  </div>
+  <p class="document-caption">Один квадрат — один месяц. За прошедший месяц показывается худший цвет. За последний месяц реестра — последний известный.</p>
+    </section><section class="report-part report-part--rejections" data-section="rejections"
+      id="example-1-rejections" tabindex="-1" aria-labelledby="example-1-rejections-title">
+      <div class="r-section-heading"><span aria-hidden="true">04</span><h4 id="example-1-rejections-title">Сведения об отказах</h4></div>
+      <div class="rejection-record unconfirmed">
+      <div class="rejection-summary">
+        <span class="resolved-label">Нет отметки об устранении</span>
+        <a href="#rejection-07" aria-label="Код причины 07">Код 07</a>
+      </div>
+      <h5>Не представлены обязательные документы</h5>
+      <dl class="document-facts">
+        <div><dt>Дата решения</dt><dd>12.10.2026</dd></div>
+        
+      </dl>
+    </div>
+    <p class="document-caption">В данных нет связанного сообщения об устранении оснований. По одной этой записи нельзя судить, сохраняются ли они сейчас.</p>
+    </section><section class="report-part report-part--reading" data-section="reading"
+      id="example-1-reading" tabindex="-1" aria-labelledby="example-1-reading-title">
+      <div class="r-section-heading"><span aria-hidden="true">05</span><h4 id="example-1-reading-title">Как читать этот пример</h4></div>
+      <div class="document-note">
+    <strong>Почему компании отказали?</strong><p>В октябре компания не представила обязательные документы. Об этом говорит код отказа 07. Причина жёлтого статуса в реестре не указана.</p>
+    <a class="inline-action" href="#example-1-history">Вернуться к истории этого примера <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+  </div>
+  <p class="document-caption">Зелёный статус не гарантирует благонадёжность. Отказ без отметки об устранении не обязательно действует сегодня; дата сообщения об устранении может отличаться от даты фактического устранения оснований.</p>
+  <p class="document-caption">Состав реального отчёта зависит от доступных сведений. Отчёт помогает оценить контрагента, но не гарантирует отсутствие рисков.</p>
+    </section>
+  </article><article class="report-example" data-example="north" aria-labelledby="company-2">
+    <div class="report-identity">
+      <span class="example-color">
+        <span class="small-dot red" aria-hidden="true"></span>
+        Красный статус
+      </span>
+      <h3 id="company-2">ООО «Северный мыс»</h3>
+    </div>
+    <section class="report-part report-part--company" data-section="company"
+      id="example-2-company" tabindex="-1" aria-labelledby="example-2-company-title">
+      <div class="r-section-heading"><span aria-hidden="true">01</span><h4 id="example-2-company-title">Карточка компании</h4></div>
+      <dl class="document-facts r-company-facts">
+    <div><dt>ИНН организации</dt><dd><code>XXXXXXXXXX</code></dd></div>
+    <div><dt>Наименование</dt><dd>ООО «Северный мыс»</dd></div>
+    <div><dt>Дата создания</dt><dd><time datetime="2018-04-12">12.04.2018</time></dd></div>
+    <div><dt>Основной ОКВЭД</dt><dd>46.90 · Торговля оптовая неспециализированная</dd></div>
+  </dl>
+  <div class="r-checks">
+    <h5>Факторы благонадёжности</h5>
+    <ul><li>Статус компании: действующая</li><li>Организация существует более 2 лет</li></ul>
+  </div>
+    </section><section class="report-part report-part--status" data-section="status"
+      id="example-2-status" tabindex="-1" aria-labelledby="example-2-status-title">
+      <div class="r-section-heading"><span aria-hidden="true">02</span><h4 id="example-2-status-title">Статус и основные вехи</h4></div>
+      <div class="status-result">
+    <span class="status-circle red" aria-hidden="true"></span>
+    <div><strong class="r-status-title">Красный статус</strong><p>В реестре ЗСК указан красный уровень риска с типологией 8.01.</p></div>
+  </div>
+  <dl class="document-facts">
+    <div><dt>Дата реестра ЗСК</dt><dd><time datetime="2026-11-30">30.11.2026</time></dd></div>
+    <div><dt>Первая дата риска</dt><dd><time datetime="2026-09-01">01.09.2026</time></dd></div>
+    <div><dt>Дата текущего статуса</dt><dd><time datetime="2026-11-01">01.11.2026</time></dd></div>
+    <div><dt>Типологии текущего риска</dt><dd><a href="#risk-8-01">8.01 — «Сомнительный транзит»</a></dd></div>
+    <div><dt>История риска</dt><dd>Зелёный → Оранжевый → Красный</dd></div>
+    <div><dt>Отказы</dt><dd>
+      <a class="inline-action" href="#example-2-rejections">2 отказа · 1 без отметки об устранении
+        <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </a>
+    </dd></div>
+  </dl>
+  <p class="document-caption">Дата реестра — дата среза, а не время запроса. Первая дата риска — самая ранняя известная дата в доступной истории.</p>
+    </section><section class="report-part report-part--history" data-section="history"
+      id="example-2-history" tabindex="-1" aria-labelledby="example-2-history-title">
+      <div class="r-section-heading"><span aria-hidden="true">03</span><h4 id="example-2-history-title">История ЗСК</h4></div>
+      <div class="history-heading">
+    <h5>История изменения цвета</h5>
+    <span>2026</span>
+  </div>
+  <div class="month-chart" role="img" aria-label="Январь — август — зелёный. Сентябрь — октябрь — оранжевый. Ноябрь — красный"><span><i class="green"></i>Янв</span><span><i class="green"></i>Фев</span><span><i class="green"></i>Мар</span><span><i class="green"></i>Апр</span><span><i class="green"></i>Май</span><span><i class="green"></i>Июн</span><span><i class="green"></i>Июл</span><span><i class="green"></i>Авг</span><span><i class="orange"></i>Сен</span><span><i class="orange"></i>Окт</span><span><i class="red"></i>Ноя</span></div>
+  <div class="history-periods">
+    <div>
+      <span class="small-dot green" aria-hidden="true"></span>
+      <p><strong>Январь — август</strong><br />В доступных срезах реестра записи об организации нет.</p>
+    </div><div>
+      <span class="small-dot orange" aria-hidden="true"></span>
+      <p><strong>Сентябрь — октябрь</strong><br />Жёлтый уровень с типологией <a href="#risk-8-01">8.01 — «Сомнительный транзит»</a>.</p>
+    </div><div>
+      <span class="small-dot red" aria-hidden="true"></span>
+      <p><strong>Ноябрь</strong><br />Уровень риска стал красным. Сохранилась типология <a href="#risk-8-01">8.01 — «Сомнительный транзит»</a>.</p>
+    </div>
+  </div>
+  <p class="document-caption">Один квадрат — один месяц. За прошедший месяц показывается худший цвет. За последний месяц реестра — последний известный.</p>
+    </section><section class="report-part report-part--rejections" data-section="rejections"
+      id="example-2-rejections" tabindex="-1" aria-labelledby="example-2-rejections-title">
+      <div class="r-section-heading"><span aria-hidden="true">04</span><h4 id="example-2-rejections-title">Сведения об отказах</h4></div>
+      <div class="rejection-record unconfirmed">
+      <div class="rejection-summary">
+        <span class="resolved-label">Нет отметки об устранении</span>
+        <a href="#rejection-03" aria-label="Код причины 03">Код 03</a>
+      </div>
+      <h5>Отказ в заключении договора</h5>
+      <dl class="document-facts">
+        <div><dt>Дата решения</dt><dd>19.11.2026</dd></div>
+        
+      </dl>
+    </div><div class="rejection-record resolved">
+      <div class="rejection-summary">
+        <span class="resolved-label">Основания устранены</span>
+        <a href="#rejection-07" aria-label="Код причины 07">Код 07</a>
+      </div>
+      <h5>Не представлены обязательные документы</h5>
+      <dl class="document-facts">
+        <div><dt>Дата решения</dt><dd>14.09.2026</dd></div>
+        <div><dt>Сообщение об устранении</dt><dd>18.09.2026</dd></div>
+      </dl>
+    </div>
+    <p class="document-caption">Сообщение от 18 сентября относится только к решению от 14 сентября. По ноябрьскому отказу подтверждения об устранении нет.</p>
+    </section><section class="report-part report-part--reading" data-section="reading"
+      id="example-2-reading" tabindex="-1" aria-labelledby="example-2-reading-title">
+      <div class="r-section-heading"><span aria-hidden="true">05</span><h4 id="example-2-reading-title">Как читать этот пример</h4></div>
+      <div class="document-note">
+    <strong>У компании два разных отказа</strong><p>По сентябрьскому отказу основания устранены. По ноябрьскому такой отметки нет. Цвет ЗСК и отказы учитываются отдельно.</p>
+    <a class="inline-action" href="#example-2-history">Вернуться к истории этого примера <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+  </div>
+  <p class="document-caption">Зелёный статус не гарантирует благонадёжность. Отказ без отметки об устранении не обязательно действует сегодня; дата сообщения об устранении может отличаться от даты фактического устранения оснований.</p>
+  <p class="document-caption">Состав реального отчёта зависит от доступных сведений. Отчёт помогает оценить контрагента, но не гарантирует отсутствие рисков.</p>
+    </section>
+  </article>
+            <div class="report-sheet-footer">
+              <p>Состав реального отчёта зависит от доступных сведений. Дата реестра указана отдельно от даты запроса</p>
+              <a href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Получить свой отчёт в Telegram <svg aria-hidden="true"><use href="#arrow" /></svg></a>
             </div>
           </div>
         </div>
@@ -353,6 +550,11 @@
             <h3>Цвета и статусы</h3>
             <a href="#knowledge-colors">Подробно о статусах</a>
           </div>
+          <p class="status-reference-context">
+            ЗСК — «Знай своего клиента», платформа Банка России с тремя уровнями риска:
+            низким, средним и высоким. В отчёте бота дополнительно используются
+            оранжевый и белый цвета.
+          </p>
           <div class="status-legend">
             <div>
               <span class="small-dot green"></span>
@@ -520,8 +722,9 @@
             >По статьям и кодам</span
           >
         </div>
+        <p class="knowledge-directory-link"><a href="/knowledge/">Открыть все статьи базы знаний →</a></p>
         <div class="knowledge-reader"><aside class="knowledge-nav js-only"><span class="contents-label">Содержание</span><nav aria-label="Разделы базы знаний"><a href="#knowledge-check" aria-current="page">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-colors">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-dates">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-typologies">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-rejections">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-monitor">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-payments">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#knowledge-sources">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a></nav><a class="instruction-link" href="/offer/">Оферта и условия →</a></aside>
-  <div class="reader-content"><div class="mobile-topic-select js-only"><label for="topic-select">Раздел базы знаний</label><select id="topic-select"><option value="check">Как проверить ИНН</option><option value="colors">Цвета и статусы</option><option value="dates">Даты и история</option><option value="typologies">Типологии ЗСК</option><option value="rejections">Отказы и основания</option><option value="monitor">Мониторинг компаний</option><option value="payments">Оплата и лимиты</option><option value="sources">Данные и поддержка</option></select></div><div class="search-results" id="knowledge-results" hidden><p id="search-count" role="status" aria-live="polite"></p><div id="search-results-list"></div></div><div id="knowledge-articles"><article class="knowledge-article" id="knowledge-check" data-topic="check"><div class="article-heading"><span>Первая проверка</span><button class="copy-article js-only" data-copy-article="knowledge-check" aria-label="Скопировать ссылку на раздел «Как проверить ИНН»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Как проверить ИНН</h3><p class="article-summary">Что отправить боту, какие компании можно проверить и что будет в карточке.</p><div class="command-row js-only"><span>Быстрые действия</span><button class="command-button" data-command="/check" aria-label="Скопировать команду /check"><code>/check</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/start" aria-label="Скопировать команду /start"><code>/start</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/instruction" aria-label="Скопировать команду /instruction"><code>/instruction</code><svg aria-hidden="true"><use href="#copy"/></svg></button></div><div class="article-prose"><p>Отправьте ИНН организации или ИП текстом, без пояснений: обычно это 10 цифр для организации или 12 для ИП. Ведущие нули сохраняйте. Можно также нажать «Проверить ИНН» или использовать <code>/check</code>.</p><p>Карточка объединяет сведения об организации, статус ЗСК, историю рисков и отказы по доступным данным.</p><p>Фотографии, файлы и голосовые сообщения для проверки ИНН не поддерживаются.</p><p>Открытие этой инструкции не расходует деньги, бесплатную квоту или проверки абонемента.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-colors" data-topic="colors" hidden><div class="article-heading"><span>Как читать результат</span><button class="copy-article js-only" data-copy-article="knowledge-colors" aria-label="Скопировать ссылку на раздел «Цвета и статусы»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Цвета и статусы</h3><p class="article-summary">Пять обозначений, свежесть типологий и почему зелёный — не гарантия благонадёжности.</p><div class="article-prose"><p>Зеленый — организация отсутствует в актуальном реестре ЗСК. Это не гарантия благонадежности.</p><p>Желтый — желтый уровень риска без указанных типологий.</p><p>Оранжевый — желтый уровень риска с типологиями. Это обозначение, используемое ботом, а не отдельный уровень в исходном реестре.</p><p>Красный — красный уровень риска ЗСК.</p><p>Белый — организация или ИП ликвидированы. В историческом профиле также обозначает период до регистрации или после ликвидации.</p><p>Свежесть типологий: для оранжевого статуса — 6 календарных месяцев с даты присвоения текущего статуса, включая граничную дату. Сравниваем с датой реестра, а не с датой запроса. Позже отображается «устойчивый риск»; при отсутствии необходимых дат свежесть не указывается.</p><p>Исторические риски и отказы могут сохраняться даже при текущем зеленом или белом статусе.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-dates" data-topic="dates" hidden><div class="article-heading"><span>Данные во времени</span><button class="copy-article js-only" data-copy-article="knowledge-dates" aria-label="Скопировать ссылку на раздел «Даты и история»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Даты и история</h3><p class="article-summary">Дата реестра, начало текущего статуса, история по месяцам и возвраты в зелёный.</p><div class="article-prose"><p>Дата реестра ЗСК — дата среза, использованного в отчете, не время запроса или скачивания файла.</p><p>Первая дата риска — самая ранняя известная дата присвоения риска в доступной истории.</p><p>Дата текущего статуса — начало текущего состояния по данным бота. Для зеленого статуса это может быть дата первого реестра, в котором организация уже отсутствует.</p><p>«Отсутствует» означает, что дата не установлена по доступным данным.</p><p>История изменения цвета: один квадрат — один месяц. В прошлых месяцах показывается худший цвет за месяц. В последнем месяце представленного реестра — последний известный цвет, даже если ранее в этом месяце риск был выше.</p><p>История фигурирования в ЗСК раскрывает периоды и переходы по доступным срезам, включая возвращение в зеленый между рисковыми периодами. «С …» означает открытый период на дату реестра.</p><p>Пример: желтый → зеленый → желтый в одном месяце. Хронология покажет все три периода, а квадрат последнего месяца будет желтым.</p><p>Ранние риски относятся к истории и не обязательно описывают текущее состояние.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-typologies" data-topic="typologies" hidden><div class="article-heading"><span>Полный справочник</span><button class="copy-article js-only" data-copy-article="knowledge-typologies" aria-label="Скопировать ссылку на раздел «Типологии ЗСК»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Типологии ЗСК</h3><p class="article-summary">Коды риска и их расшифровки из того же справочника, который использует бот.</p><div class="article-prose"><p>В актуальном справочнике — 51 код. Выберите группу, чтобы увидеть полные расшифровки. Названия кнопок сокращены для удобства.</p><p>Типологии поясняют характер риска, указанного в реестре. В карточке основной и дополнительные риски показываются отдельно; в хронологии — в соответствующем периоде.</p><p>Неизвестный код не скрывается и не получает выдуманного описания.</p></div><div class="risk-catalog"><details class="risk-group" id="risk-group-1"><summary><span>Прямое обналичивание</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-1-01" tabindex="-1"><dt>1.01</dt><dd>Прямое обналичивание через кассу банка</dd></div><div class="catalog-row" id="risk-1-02" tabindex="-1"><dt>1.02</dt><dd>Прямое обналичивание с корпкарт</dd></div><div class="catalog-row" id="risk-1-99" tabindex="-1"><dt>1.99</dt><dd>Прямое обналичивание (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-2"><summary><span>Вывод за рубеж: схемы</span><small>9</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-2-01" tabindex="-1"><dt>2.01</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за товары</dd></div><div class="catalog-row" id="risk-2-02" tabindex="-1"><dt>2.02</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за работы, услуги</dd></div><div class="catalog-row" id="risk-2-03" tabindex="-1"><dt>2.03</dt><dd>Схемный вывод денежных средств за рубеж (за ценные бумаги, векселя резидентов, не являющихся профучастниками рынка ценных бумаг)</dd></div><div class="catalog-row" id="risk-2-04" tabindex="-1"><dt>2.04</dt><dd>Схемный вывод денежных средств за рубеж (расчеты за недвижимое имущество)</dd></div><div class="catalog-row" id="risk-2-05" tabindex="-1"><dt>2.05</dt><dd>Схемный вывод денежных средств за рубеж через профучастников рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-2-06" tabindex="-1"><dt>2.06</dt><dd>Схемный вывод денежных средств за рубеж (судебные решения)</dd></div><div class="catalog-row" id="risk-2-07" tabindex="-1"><dt>2.07</dt><dd>Схемный вывод денежных средств за рубеж (корпоративные карты)</dd></div><div class="catalog-row" id="risk-2-08" tabindex="-1"><dt>2.08</dt><dd>Схемный вывод денежных средств за рубеж без постановки ВЭД контракта на учёт в уполномоченном банке</dd></div><div class="catalog-row" id="risk-2-99" tabindex="-1"><dt>2.99</dt><dd>Схемный вывод денежных средств за рубеж по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-3"><summary><span>Схемное обналичивание</span><small>8</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-3-01" tabindex="-1"><dt>3.01</dt><dd>Схемное обналичивание. Схема ЮЛ-ФЛ</dd></div><div class="catalog-row" id="risk-3-02" tabindex="-1"><dt>3.02</dt><dd>Схемное обналичивание. Схема ЮЛ-ИП</dd></div><div class="catalog-row" id="risk-3-03" tabindex="-1"><dt>3.03</dt><dd>Схемное обналичивание. Вексельные схемы</dd></div><div class="catalog-row" id="risk-3-04" tabindex="-1"><dt>3.04</dt><dd>Схемное обналичивание. ПУРЦБ</dd></div><div class="catalog-row" id="risk-3-05" tabindex="-1"><dt>3.05</dt><dd>Схемное обналичивание. Исполнительные документы</dd></div><div class="catalog-row" id="risk-3-06" tabindex="-1"><dt>3.06</dt><dd>Схемное обналичивание. Корпоративные карты</dd></div><div class="catalog-row" id="risk-3-07" tabindex="-1"><dt>3.07</dt><dd>Схемное обналичивание. Схема ЮЛ-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-3-99" tabindex="-1"><dt>3.99</dt><dd>Схемное обналичивание. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-4"><summary><span>Вывод за рубеж</span><small>1</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-4-01" tabindex="-1"><dt>4.01</dt><dd>Схемный вывод денежных средств за рубеж</dd></div></dl></details><details class="risk-group" id="risk-group-5"><summary><span>Наличная и экспортная выручка</span><small>7</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-5-01" tabindex="-1"><dt>5.01</dt><dd>Схемная покупка наличной выручки через торгово-розничное предприятие</dd></div><div class="catalog-row" id="risk-5-02" tabindex="-1"><dt>5.02</dt><dd>Схемная покупка наличной выручки (платежные агенты)</dd></div><div class="catalog-row" id="risk-5-03" tabindex="-1"><dt>5.03</dt><dd>Схемная покупка наличной выручки (корпкарты)</dd></div><div class="catalog-row" id="risk-5-04" tabindex="-1"><dt>5.04</dt><dd>Схемная продажа наличной выручки</dd></div><div class="catalog-row" id="risk-5-05" tabindex="-1"><dt>5.05</dt><dd>Схемная покупка экспортной выручки</dd></div><div class="catalog-row" id="risk-5-06" tabindex="-1"><dt>5.06</dt><dd>Схемная продажа экспортной выручки</dd></div><div class="catalog-row" id="risk-5-99" tabindex="-1"><dt>5.99</dt><dd>Схемная покупка наличной выручки по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-6"><summary><span>Теневой оборот</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-6-01" tabindex="-1"><dt>6.01</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;50%</dd></div><div class="catalog-row" id="risk-6-02" tabindex="-1"><dt>6.02</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;30% &lt;=50%</dd></div><div class="catalog-row" id="risk-6-03" tabindex="-1"><dt>6.03</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &lt;=30%</dd></div></dl></details><details class="risk-group" id="risk-group-7"><summary><span>Транзит и оптимизация</span><small>4</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-7-01" tabindex="-1"><dt>7.01</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере драгметаллов</dd></div><div class="catalog-row" id="risk-7-02" tabindex="-1"><dt>7.02</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере металлолома</dd></div><div class="catalog-row" id="risk-7-03" tabindex="-1"><dt>7.03</dt><dd>Транзит, направленный на оптимизацию через импорт товаров/услуг</dd></div><div class="catalog-row" id="risk-7-99" tabindex="-1"><dt>7.99</dt><dd>Транзит, направленный на оптимизацию по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-8"><summary><span>Подозрительные операции</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-8-01" tabindex="-1"><dt>8.01</dt><dd>Сомнительный транзит</dd></div><div class="catalog-row" id="risk-8-02" tabindex="-1"><dt>8.02</dt><dd>Схемный вывод денежных средств в теневой оборот</dd></div><div class="catalog-row" id="risk-8-99" tabindex="-1"><dt>8.99</dt><dd>Подозрительные операции (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-9"><summary><span>Операции по счетам ИП</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-9-01" tabindex="-1"><dt>9.01</dt><dd>Наличие подозрительных операции по счетам ИП. Схемное обналичивание. Схема ЮЛ-ИП-ФЛ</dd></div><div class="catalog-row" id="risk-9-02" tabindex="-1"><dt>9.02</dt><dd>Подозрительные операции по счетам ИП. ПТОВР обналичивание. Схема ИП-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-9-99" tabindex="-1"><dt>9.99</dt><dd>Подозрительные операции по счетам ИП. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-10"><summary><span>Иные признаки высокого риска</span><small>10</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-10-01" tabindex="-1"><dt>10.01</dt><dd>Иные признаки высокого риска. Высокий риск вовлечения клиентов в проведение подозрительных операций</dd></div><div class="catalog-row" id="risk-10-02" tabindex="-1"><dt>10.02</dt><dd>Иные признаки высокого риска. Признаки незаконного привлечения инвестиций на финансовом рынке</dd></div><div class="catalog-row" id="risk-10-03" tabindex="-1"><dt>10.03</dt><dd>Иные признаки высокого риска. Признаки нелегального кредитора</dd></div><div class="catalog-row" id="risk-10-04" tabindex="-1"><dt>10.04</dt><dd>Иные признаки высокого риска. Признаки нелегального профессионального участника рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-10-05" tabindex="-1"><dt>10.05</dt><dd>Иные признаки высокого риска. Признаки &quot;финансовой пирамиды&quot;</dd></div><div class="catalog-row" id="risk-10-06" tabindex="-1"><dt>10.06</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности на страховом рынке</dd></div><div class="catalog-row" id="risk-10-07" tabindex="-1"><dt>10.07</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности оператора инвестиционной платформы</dd></div><div class="catalog-row" id="risk-10-08" tabindex="-1"><dt>10.08</dt><dd>Иные признаки высокого риска. Расчеты участников теневого бизнеса с физическими лицами</dd></div><div class="catalog-row" id="risk-10-09" tabindex="-1"><dt>10.09</dt><dd>Иные признаки высокого риска. Вовлечение в нецелевое использование средств материнского (семейного) капитала</dd></div><div class="catalog-row" id="risk-10-99" tabindex="-1"><dt>10.99</dt><dd>Иные признаки высокого риска. Иные признаки</dd></div></dl></details></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-rejections" data-topic="rejections" hidden><div class="article-heading"><span>Отдельный источник сигналов</span><button class="copy-article js-only" data-copy-article="knowledge-rejections" aria-label="Скопировать ссылку на раздел «Отказы и основания»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Отказы и основания</h3><p class="article-summary">Причины отказов, служебные типы записей и подтверждённое устранение оснований.</p><div class="article-prose"><p>Сразу под заголовком «Отказы» показаны записи без подтвержденной отметки об устранении оснований. Это не означает, что отказ действует сегодня.<br>Основания устранены: исходный отказ сохранен в истории вместе с датой связанного сообщения.</p><p>Дата рядом с отказом — дата решения, а не загрузки данных. После «устранено» указана дата сообщения. Она не обязательно совпадает с датой фактического устранения оснований. В каждом списке видно до 10 последних отказов и количество более ранних.</p><p>Отказы учитываются отдельно от цвета ЗСК: зеленый статус может сочетаться с историческими отказами. Историческая запись сама по себе не доказывает, что ее основания сохраняются сегодня.</p><p>Код причины отказа и служебный тип записи — разные поля. Подробнее о типах записей — ниже.</p><p>Это тип сообщения в источнике, не причина отказа и не цвет ЗСК. Если запись типа 5 однозначно связана с исходным отказом, он показывается в разделе «Основания устранены». Запись типа 5 без подтвержденной связи не создает самостоятельный отказ. Другие служебные типы не считаются сообщениями об устранении оснований.</p></div><div class="rejection-catalog"><h4>Коды причин отказов</h4><dl><div class="catalog-row" id="rejection-03" tabindex="-1"><dt>03</dt><dd>Отказ в заключении договора</dd></div><div class="catalog-row" id="rejection-07" tabindex="-1"><dt>07</dt><dd>Не представлены обязательные документы</dd></div><div class="catalog-row" id="rejection-08" tabindex="-1"><dt>08</dt><dd>Отказ в совершении сомнительной операции</dd></div><div class="catalog-row" id="rejection-09" tabindex="-1"><dt>09</dt><dd>Расторжение договора</dd></div><div class="catalog-row" id="rejection-80" tabindex="-1"><dt>80</dt><dd>Подозрение на терроризм</dd></div></dl><h4>Служебные типы записей</h4><p class="catalog-intro">Тип сообщения и причина отказа — разные поля.</p><dl><div class="catalog-row" id="rejection-status-1" tabindex="-1"><dt>1</dt><dd>Первичное направление информации</dd></div><div class="catalog-row" id="rejection-status-2" tabindex="-1"><dt>2</dt><dd>исправленная запись, которая ранее отправлялась с цифрой &quot;1&quot; (первичное направление), но внутри сообщения были ошибки и Росфинмониторинг отверг эту запись, а потом банк или НФО направили исправленное сообщение с цифрой &quot;2&quot;</dd></div><div class="catalog-row" id="rejection-status-4" tabindex="-1"><dt>4</dt><dd>Удаление ранее направленной ошибочной информации</dd></div><div class="catalog-row" id="rejection-status-5" tabindex="-1"><dt>5</dt><dd>Устранены основания, по которым ранее было принято решение об отказе</dd></div><div class="catalog-row" id="rejection-status-6" tabindex="-1"><dt>6</dt><dd>Межведомственная комиссия признала основания для отказа отсутствующими</dd></div><div class="catalog-row" id="rejection-status-7" tabindex="-1"><dt>7</dt><dd>Суд отменил ранее принятое решение об отказе</dd></div><div class="catalog-row" id="rejection-status-8" tabindex="-1"><dt>8</dt><dd>Отсутствуют основания для расторжения счета после судебной отмены связанного отказа</dd></div></dl></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-monitor" data-topic="monitor" hidden><div class="article-heading"><span>После первой проверки</span><button class="copy-article js-only" data-copy-article="knowledge-monitor" aria-label="Скопировать ссылку на раздел «Мониторинг компаний»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Мониторинг компаний</h3><p class="article-summary">Как подписаться на ИНН, какие уведомления приходят и когда расходуется пакет.</p><div class="command-row js-only"><span>Быстрые действия</span><button class="command-button" data-command="/monitor" aria-label="Скопировать команду /monitor"><code>/monitor</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/subscriptions" aria-label="Скопировать команду /subscriptions"><code>/subscriptions</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/unmonitor" aria-label="Скопировать команду /unmonitor"><code>/unmonitor</code><svg aria-hidden="true"><use href="#copy"/></svg></button></div><div class="article-prose"><p>В карточке нажмите «Подписаться» либо выберите «Добавить в мониторинг» (<code>/monitor</code>) и отправьте ИНН. Можно указать несколько ИНН через пробел, запятую или с новой строки.</p><p>«Мои подписки» (<code>/subscriptions</code>) показывает список организаций. Для удаления используйте «Отписаться» (<code>/unmonitor</code>).</p><p>Персональные уведомления: после публикации нового реестра ЗСК вы получаете сведения по подписанным организациям, даже если статус не изменился. При появлении новых отказов приходит отдельное уведомление. Сообщение об устранении оснований не считается новым отказом. Несколько организаций могут объединяться в сообщение.</p><p>Общее сообщение об обновлении сообщает только о публикации данных; оно не означает подписку на конкретную компанию и не расходует проверки.</p><p>Уведомления отправляются без звука. Если бот заблокирован в Telegram, сообщения не доставляются.</p><p>Для платных пользователей: нужны активная подписка на компанию, действующий абонемент и остаток проверок. Каждое доставленное персональное уведомление по статусу или отказам расходует одну проверку общего пакета, но не дневной лимит ручных запросов. Уведомления, пропущенные из-за окончания абонемента, подписки или пакета, после оплаты задним числом не досылаются.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-payments" data-topic="payments" hidden><div class="article-heading"><span>Правила использования</span><button class="copy-article js-only" data-copy-article="knowledge-payments" aria-label="Скопировать ссылку на раздел «Оплата и лимиты»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Оплата и лимиты</h3><p class="article-summary">Баланс, абонемент, разовая проверка, дневной лимит и порядок списания.</p><div class="command-row js-only"><span>Быстрые действия</span><button class="command-button" data-command="/balance" aria-label="Скопировать команду /balance"><code>/balance</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/pay" aria-label="Скопировать команду /pay"><code>/pay</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/abonement" aria-label="Скопировать команду /abonement"><code>/abonement</code><svg aria-hidden="true"><use href="#copy"/></svg></button><a class="command-button" href="/offer/">Читать оферту<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="article-prose"><p>Разовая проверка: 100 ₽.<br>Абонемент: 1 000 ₽, 30 дней с покупки, 300 проверок.<br>Ручные запросы по абонементу: до 30 в день по московскому времени.<br>Мониторинг одной компании: 100 ₽, до 30 дней, но не дольше срока текущего абонемента. Для подключения требуется действующий абонемент с остатком проверок.</p><p>Баланс и абонемент — не одно и то же. Обычное «Пополнить баланс» (<code>/pay</code>) только пополняет кошелек. Для покупки абонемента используйте «Абонемент» (<code>/abonement</code>). Если пополнение открыто из сценария покупки абонемента, после подтверждения платежа покупка завершается автоматически.</p><p>Порядок расхода: сначала бесплатная квота, если она назначена, затем доступная проверка абонемента, затем разовая оплата из кошелька. После расхода квоты бот сообщает остаток.</p><p>Если дневной лимит ручных проверок исчерпан, либо абонемент закончился или пакет исчерпан, следующая проверка оплачивается отдельно из кошелька. При нехватке денег проверка не выполняется.</p><p>Проверки ИНН и персональные уведомления мониторинга расходуют общий пакет. Уведомления не расходуют дневной лимит ручных запросов.</p><p>Остаток денег, квоты, проверок и срок абонемента — в «Баланс» (<code>/balance</code>). Условия — <a href="/offer/">читать на сайте</a>.</p><p>Внутренним пользователям оплата и ограничения абонемента не применяются.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-sources" data-topic="sources" hidden><div class="article-heading"><span>Источники и помощь</span><button class="copy-article js-only" data-copy-article="knowledge-sources" aria-label="Скопировать ссылку на раздел «Данные и поддержка»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Данные и поддержка</h3><p class="article-summary">Откуда берутся сведения, как оценить актуальность и куда обратиться с вопросом.</p><div class="command-row js-only"><span>Быстрые действия</span><button class="command-button" data-command="/feedback" aria-label="Скопировать команду /feedback"><code>/feedback</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button class="command-button" data-command="/instruction" aria-label="Скопировать команду /instruction"><code>/instruction</code><svg aria-hidden="true"><use href="#copy"/></svg></button><a class="command-button" href="/offer/">Читать оферту<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="article-prose"><p>Статусы и история рисков — из загруженных реестров ЗСК; отказы — из соответствующих файлов источника. Сведения об организации — через Dadata, расшифровка ОКВЭД — из локального справочника ОКВЭД 2.</p><p>Новые файлы сначала скачиваются и проходят проверку, затем данные публикуются. Появление файла в источнике не означает мгновенного обновления карточек. Актуальность ЗСК смотрите по дате реестра.</p><p>Если сведений недостаточно или часть сервисов недоступна, отчет может содержать только доступные данные. Это не означает, что недостающих сведений не существует.</p><p>Поддержка: @zskscore_feedback_bot. Напишите ИНН, описание проблемы и время запроса; при необходимости приложите скриншот. По оплате укажите сумму, время и номер счета, если он есть. Ответ придет в чат поддержки. Никому не отправляйте данные карты, пароли и коды подтверждения.</p><p>Оферта и условия использования — <a href="/offer/">читать на сайте</a>. Отчет помогает оценить контрагента, но не заменяет самостоятельную проверку и не гарантирует отсутствие рисков.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article></div><div class="copy-status" role="status" aria-live="polite"></div></div></div>
+  <div class="reader-content"><div class="mobile-topic-select js-only"><label for="topic-select">Раздел базы знаний</label><select id="topic-select"><option value="check">Как проверить ИНН</option><option value="colors">Цвета и статусы</option><option value="dates">Даты и история</option><option value="typologies">Типологии ЗСК</option><option value="rejections">Отказы и основания</option><option value="monitor">Мониторинг компаний</option><option value="payments">Оплата и лимиты</option><option value="sources">Данные и поддержка</option></select></div><div class="search-results" id="knowledge-results" hidden><p id="search-count" role="status" aria-live="polite"></p><div id="search-results-list"></div></div><div id="knowledge-articles"><article class="knowledge-article" id="knowledge-check" data-topic="check"><div class="article-heading"><span>Первая проверка</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-check" aria-label="Скопировать ссылку на раздел «Как проверить ИНН»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Как проверить ИНН</h3><p class="article-summary">Что отправить боту, какие компании можно проверить и что будет в карточке.</p><div class="command-row js-only"><span>Быстрые действия</span><button type="button" class="command-button" data-command="/check" aria-label="Скопировать команду /check"><code>/check</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/start" aria-label="Скопировать команду /start"><code>/start</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/instruction" aria-label="Скопировать команду /instruction"><code>/instruction</code><svg aria-hidden="true"><use href="#copy"/></svg></button></div><div class="article-prose"><p>Отправьте ИНН организации или ИП текстом, без пояснений: обычно это 10 цифр для организации или 12 для ИП. Ведущие нули сохраняйте. Можно также нажать «Проверить ИНН» или использовать <code>/check</code>.</p><p>Карточка объединяет сведения об организации, статус ЗСК, историю рисков и отказы по доступным данным.</p><p>Фотографии, файлы и голосовые сообщения для проверки ИНН не поддерживаются.</p><p>Открытие этой инструкции не расходует деньги, бесплатную квоту или проверки абонемента.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/check/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-colors" data-topic="colors" hidden><div class="article-heading"><span>Как читать результат</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-colors" aria-label="Скопировать ссылку на раздел «Цвета и статусы»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Цвета и статусы</h3><p class="article-summary">Пять обозначений, свежесть типологий и почему зелёный — не гарантия благонадёжности.</p><div class="article-prose"><p class="knowledge-context">ЗСК — «Знай своего клиента», платформа Банка России. Она даёт банкам информацию о риске вовлечённости организаций и ИП в подозрительные операции. В платформе три уровня риска: низкий, средний и высокий. <a href="https://www.cbr.ru/counteraction_m_ter/platform_zsk/" target="_blank" rel="noopener noreferrer">О платформе ЗСК на сайте Банка России</a>.</p><p class="knowledge-context">В отчёте ZSK Risk цвет определяется по доступным реестрам. Оранжевый и белый — дополнительные обозначения бота: оранжевый означает жёлтый уровень с типологиями, а белый — ликвидацию или период до регистрации в истории. Ниже — правила чтения каждого цвета.</p><p>Зеленый — организация отсутствует в актуальном реестре ЗСК. Это не гарантия благонадежности.</p><p>Желтый — желтый уровень риска без указанных типологий.</p><p>Оранжевый — желтый уровень риска с типологиями. Это обозначение, используемое ботом, а не отдельный уровень в исходном реестре.</p><p>Красный — красный уровень риска ЗСК.</p><p>Белый — организация или ИП ликвидированы. В историческом профиле также обозначает период до регистрации или после ликвидации.</p><p>Свежесть типологий: для оранжевого статуса — 6 календарных месяцев с даты присвоения текущего статуса, включая граничную дату. Сравниваем с датой реестра, а не с датой запроса. Позже отображается «устойчивый риск»; при отсутствии необходимых дат свежесть не указывается.</p><p>Исторические риски и отказы могут сохраняться даже при текущем зеленом или белом статусе.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/colors/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-dates" data-topic="dates" hidden><div class="article-heading"><span>Данные во времени</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-dates" aria-label="Скопировать ссылку на раздел «Даты и история»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Даты и история</h3><p class="article-summary">Дата реестра, начало текущего статуса, история по месяцам и возвраты в зелёный.</p><div class="article-prose"><p>Дата реестра ЗСК — дата среза, использованного в отчете, не время запроса или скачивания файла.</p><p>Первая дата риска — самая ранняя известная дата присвоения риска в доступной истории.</p><p>Дата текущего статуса — начало текущего состояния по данным бота. Для зеленого статуса это может быть дата первого реестра, в котором организация уже отсутствует.</p><p>«Отсутствует» означает, что дата не установлена по доступным данным.</p><p>История изменения цвета: один квадрат — один месяц. В прошлых месяцах показывается худший цвет за месяц. В последнем месяце представленного реестра — последний известный цвет, даже если ранее в этом месяце риск был выше.</p><p>История фигурирования в ЗСК раскрывает периоды и переходы по доступным срезам, включая возвращение в зеленый между рисковыми периодами. «С …» означает открытый период на дату реестра.</p><p>Пример: желтый → зеленый → желтый в одном месяце. Хронология покажет все три периода, а квадрат последнего месяца будет желтым.</p><p>Ранние риски относятся к истории и не обязательно описывают текущее состояние.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/dates/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-typologies" data-topic="typologies" hidden><div class="article-heading"><span>Полный справочник</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-typologies" aria-label="Скопировать ссылку на раздел «Типологии ЗСК»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Типологии ЗСК</h3><p class="article-summary">Коды риска и их расшифровки из того же справочника, который использует бот.</p><div class="article-prose"><p>В актуальном справочнике — 51 код. Выберите группу, чтобы увидеть полные расшифровки. Названия кнопок сокращены для удобства.</p><p>Типологии поясняют характер риска, указанного в реестре. В карточке основной и дополнительные риски показываются отдельно; в хронологии — в соответствующем периоде.</p><p>Неизвестный код не скрывается и не получает выдуманного описания.</p></div><div class="risk-catalog"><details class="risk-group" id="risk-group-1"><summary><span>Прямое обналичивание</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-1-01" tabindex="-1"><dt>1.01</dt><dd>Прямое обналичивание через кассу банка</dd></div><div class="catalog-row" id="risk-1-02" tabindex="-1"><dt>1.02</dt><dd>Прямое обналичивание с корпкарт</dd></div><div class="catalog-row" id="risk-1-99" tabindex="-1"><dt>1.99</dt><dd>Прямое обналичивание (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-2"><summary><span>Вывод за рубеж: схемы</span><small>9</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-2-01" tabindex="-1"><dt>2.01</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за товары</dd></div><div class="catalog-row" id="risk-2-02" tabindex="-1"><dt>2.02</dt><dd>Схемный вывод денежных средств за рубеж под видом расчетов за работы, услуги</dd></div><div class="catalog-row" id="risk-2-03" tabindex="-1"><dt>2.03</dt><dd>Схемный вывод денежных средств за рубеж (за ценные бумаги, векселя резидентов, не являющихся профучастниками рынка ценных бумаг)</dd></div><div class="catalog-row" id="risk-2-04" tabindex="-1"><dt>2.04</dt><dd>Схемный вывод денежных средств за рубеж (расчеты за недвижимое имущество)</dd></div><div class="catalog-row" id="risk-2-05" tabindex="-1"><dt>2.05</dt><dd>Схемный вывод денежных средств за рубеж через профучастников рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-2-06" tabindex="-1"><dt>2.06</dt><dd>Схемный вывод денежных средств за рубеж (судебные решения)</dd></div><div class="catalog-row" id="risk-2-07" tabindex="-1"><dt>2.07</dt><dd>Схемный вывод денежных средств за рубеж (корпоративные карты)</dd></div><div class="catalog-row" id="risk-2-08" tabindex="-1"><dt>2.08</dt><dd>Схемный вывод денежных средств за рубеж без постановки ВЭД контракта на учёт в уполномоченном банке</dd></div><div class="catalog-row" id="risk-2-99" tabindex="-1"><dt>2.99</dt><dd>Схемный вывод денежных средств за рубеж по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-3"><summary><span>Схемное обналичивание</span><small>8</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-3-01" tabindex="-1"><dt>3.01</dt><dd>Схемное обналичивание. Схема ЮЛ-ФЛ</dd></div><div class="catalog-row" id="risk-3-02" tabindex="-1"><dt>3.02</dt><dd>Схемное обналичивание. Схема ЮЛ-ИП</dd></div><div class="catalog-row" id="risk-3-03" tabindex="-1"><dt>3.03</dt><dd>Схемное обналичивание. Вексельные схемы</dd></div><div class="catalog-row" id="risk-3-04" tabindex="-1"><dt>3.04</dt><dd>Схемное обналичивание. ПУРЦБ</dd></div><div class="catalog-row" id="risk-3-05" tabindex="-1"><dt>3.05</dt><dd>Схемное обналичивание. Исполнительные документы</dd></div><div class="catalog-row" id="risk-3-06" tabindex="-1"><dt>3.06</dt><dd>Схемное обналичивание. Корпоративные карты</dd></div><div class="catalog-row" id="risk-3-07" tabindex="-1"><dt>3.07</dt><dd>Схемное обналичивание. Схема ЮЛ-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-3-99" tabindex="-1"><dt>3.99</dt><dd>Схемное обналичивание. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-4"><summary><span>Вывод за рубеж</span><small>1</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-4-01" tabindex="-1"><dt>4.01</dt><dd>Схемный вывод денежных средств за рубеж</dd></div></dl></details><details class="risk-group" id="risk-group-5"><summary><span>Наличная и экспортная выручка</span><small>7</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-5-01" tabindex="-1"><dt>5.01</dt><dd>Схемная покупка наличной выручки через торгово-розничное предприятие</dd></div><div class="catalog-row" id="risk-5-02" tabindex="-1"><dt>5.02</dt><dd>Схемная покупка наличной выручки (платежные агенты)</dd></div><div class="catalog-row" id="risk-5-03" tabindex="-1"><dt>5.03</dt><dd>Схемная покупка наличной выручки (корпкарты)</dd></div><div class="catalog-row" id="risk-5-04" tabindex="-1"><dt>5.04</dt><dd>Схемная продажа наличной выручки</dd></div><div class="catalog-row" id="risk-5-05" tabindex="-1"><dt>5.05</dt><dd>Схемная покупка экспортной выручки</dd></div><div class="catalog-row" id="risk-5-06" tabindex="-1"><dt>5.06</dt><dd>Схемная продажа экспортной выручки</dd></div><div class="catalog-row" id="risk-5-99" tabindex="-1"><dt>5.99</dt><dd>Схемная покупка наличной выручки по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-6"><summary><span>Теневой оборот</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-6-01" tabindex="-1"><dt>6.01</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;50%</dd></div><div class="catalog-row" id="risk-6-02" tabindex="-1"><dt>6.02</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &gt;30% &lt;=50%</dd></div><div class="catalog-row" id="risk-6-03" tabindex="-1"><dt>6.03</dt><dd>Вывод денежных средств в теневой оборот (миксующее ЮЛ/ИП). Несвойственные профилю ЮЛ или ИП платежи составляют &lt;=30%</dd></div></dl></details><details class="risk-group" id="risk-group-7"><summary><span>Транзит и оптимизация</span><small>4</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-7-01" tabindex="-1"><dt>7.01</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере драгметаллов</dd></div><div class="catalog-row" id="risk-7-02" tabindex="-1"><dt>7.02</dt><dd>Транзит, направленный на оптимизацию налогообложения в сфере металлолома</dd></div><div class="catalog-row" id="risk-7-03" tabindex="-1"><dt>7.03</dt><dd>Транзит, направленный на оптимизацию через импорт товаров/услуг</dd></div><div class="catalog-row" id="risk-7-99" tabindex="-1"><dt>7.99</dt><dd>Транзит, направленный на оптимизацию по иным основаниям</dd></div></dl></details><details class="risk-group" id="risk-group-8"><summary><span>Подозрительные операции</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-8-01" tabindex="-1"><dt>8.01</dt><dd>Сомнительный транзит</dd></div><div class="catalog-row" id="risk-8-02" tabindex="-1"><dt>8.02</dt><dd>Схемный вывод денежных средств в теневой оборот</dd></div><div class="catalog-row" id="risk-8-99" tabindex="-1"><dt>8.99</dt><dd>Подозрительные операции (иные основания)</dd></div></dl></details><details class="risk-group" id="risk-group-9"><summary><span>Операции по счетам ИП</span><small>3</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-9-01" tabindex="-1"><dt>9.01</dt><dd>Наличие подозрительных операции по счетам ИП. Схемное обналичивание. Схема ЮЛ-ИП-ФЛ</dd></div><div class="catalog-row" id="risk-9-02" tabindex="-1"><dt>9.02</dt><dd>Подозрительные операции по счетам ИП. ПТОВР обналичивание. Схема ИП-Финансовый посредник-ФЛ (вывод средств на ФЛ через инфраструктуры финансовых сервисов/посредников)</dd></div><div class="catalog-row" id="risk-9-99" tabindex="-1"><dt>9.99</dt><dd>Подозрительные операции по счетам ИП. Иные основания</dd></div></dl></details><details class="risk-group" id="risk-group-10"><summary><span>Иные признаки высокого риска</span><small>10</small><svg aria-hidden="true"><use href="#plus"/></svg></summary><dl><div class="catalog-row" id="risk-10-01" tabindex="-1"><dt>10.01</dt><dd>Иные признаки высокого риска. Высокий риск вовлечения клиентов в проведение подозрительных операций</dd></div><div class="catalog-row" id="risk-10-02" tabindex="-1"><dt>10.02</dt><dd>Иные признаки высокого риска. Признаки незаконного привлечения инвестиций на финансовом рынке</dd></div><div class="catalog-row" id="risk-10-03" tabindex="-1"><dt>10.03</dt><dd>Иные признаки высокого риска. Признаки нелегального кредитора</dd></div><div class="catalog-row" id="risk-10-04" tabindex="-1"><dt>10.04</dt><dd>Иные признаки высокого риска. Признаки нелегального профессионального участника рынка ценных бумаг</dd></div><div class="catalog-row" id="risk-10-05" tabindex="-1"><dt>10.05</dt><dd>Иные признаки высокого риска. Признаки &quot;финансовой пирамиды&quot;</dd></div><div class="catalog-row" id="risk-10-06" tabindex="-1"><dt>10.06</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности на страховом рынке</dd></div><div class="catalog-row" id="risk-10-07" tabindex="-1"><dt>10.07</dt><dd>Иные признаки высокого риска. Признаки нелегальной деятельности оператора инвестиционной платформы</dd></div><div class="catalog-row" id="risk-10-08" tabindex="-1"><dt>10.08</dt><dd>Иные признаки высокого риска. Расчеты участников теневого бизнеса с физическими лицами</dd></div><div class="catalog-row" id="risk-10-09" tabindex="-1"><dt>10.09</dt><dd>Иные признаки высокого риска. Вовлечение в нецелевое использование средств материнского (семейного) капитала</dd></div><div class="catalog-row" id="risk-10-99" tabindex="-1"><dt>10.99</dt><dd>Иные признаки высокого риска. Иные признаки</dd></div></dl></details></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/typologies/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-rejections" data-topic="rejections" hidden><div class="article-heading"><span>Отдельный источник сигналов</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-rejections" aria-label="Скопировать ссылку на раздел «Отказы и основания»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Отказы и основания</h3><p class="article-summary">Причины отказов, служебные типы записей и подтверждённое устранение оснований.</p><div class="article-prose"><p>Сразу под заголовком «Отказы» показаны записи без подтвержденной отметки об устранении оснований. Это не означает, что отказ действует сегодня.<br>Основания устранены: исходный отказ сохранен в истории вместе с датой связанного сообщения.</p><p>Дата рядом с отказом — дата решения, а не загрузки данных. После «устранено» указана дата сообщения. Она не обязательно совпадает с датой фактического устранения оснований. В каждом списке видно до 10 последних отказов и количество более ранних.</p><p>Отказы учитываются отдельно от цвета ЗСК: зеленый статус может сочетаться с историческими отказами. Историческая запись сама по себе не доказывает, что ее основания сохраняются сегодня.</p><p>Код причины отказа и служебный тип записи — разные поля. Подробнее о типах записей — ниже.</p><p>Это тип сообщения в источнике, не причина отказа и не цвет ЗСК. Если запись типа 5 однозначно связана с исходным отказом, он показывается в разделе «Основания устранены». Запись типа 5 без подтвержденной связи не создает самостоятельный отказ. Другие служебные типы не считаются сообщениями об устранении оснований.</p></div><div class="rejection-catalog"><h4>Коды причин отказов</h4><dl><div class="catalog-row" id="rejection-03" tabindex="-1"><dt>03</dt><dd>Отказ в заключении договора</dd></div><div class="catalog-row" id="rejection-07" tabindex="-1"><dt>07</dt><dd>Не представлены обязательные документы</dd></div><div class="catalog-row" id="rejection-08" tabindex="-1"><dt>08</dt><dd>Отказ в совершении сомнительной операции</dd></div><div class="catalog-row" id="rejection-09" tabindex="-1"><dt>09</dt><dd>Расторжение договора</dd></div><div class="catalog-row" id="rejection-80" tabindex="-1"><dt>80</dt><dd>Подозрение на терроризм</dd></div></dl><h4>Служебные типы записей</h4><p class="catalog-intro">Тип сообщения и причина отказа — разные поля.</p><dl><div class="catalog-row" id="rejection-status-1" tabindex="-1"><dt>1</dt><dd>Первичное направление информации</dd></div><div class="catalog-row" id="rejection-status-2" tabindex="-1"><dt>2</dt><dd>исправленная запись, которая ранее отправлялась с цифрой &quot;1&quot; (первичное направление), но внутри сообщения были ошибки и Росфинмониторинг отверг эту запись, а потом банк или НФО направили исправленное сообщение с цифрой &quot;2&quot;</dd></div><div class="catalog-row" id="rejection-status-4" tabindex="-1"><dt>4</dt><dd>Удаление ранее направленной ошибочной информации</dd></div><div class="catalog-row" id="rejection-status-5" tabindex="-1"><dt>5</dt><dd>Устранены основания, по которым ранее было принято решение об отказе</dd></div><div class="catalog-row" id="rejection-status-6" tabindex="-1"><dt>6</dt><dd>Межведомственная комиссия признала основания для отказа отсутствующими</dd></div><div class="catalog-row" id="rejection-status-7" tabindex="-1"><dt>7</dt><dd>Суд отменил ранее принятое решение об отказе</dd></div><div class="catalog-row" id="rejection-status-8" tabindex="-1"><dt>8</dt><dd>Отсутствуют основания для расторжения счета после судебной отмены связанного отказа</dd></div></dl></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/rejections/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-monitor" data-topic="monitor" hidden><div class="article-heading"><span>После первой проверки</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-monitor" aria-label="Скопировать ссылку на раздел «Мониторинг компаний»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Мониторинг компаний</h3><p class="article-summary">Как подписаться на ИНН, какие уведомления приходят и когда расходуется пакет.</p><div class="command-row js-only"><span>Быстрые действия</span><button type="button" class="command-button" data-command="/monitor" aria-label="Скопировать команду /monitor"><code>/monitor</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/subscriptions" aria-label="Скопировать команду /subscriptions"><code>/subscriptions</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/unmonitor" aria-label="Скопировать команду /unmonitor"><code>/unmonitor</code><svg aria-hidden="true"><use href="#copy"/></svg></button></div><div class="article-prose"><p>В карточке нажмите «Подписаться» либо выберите «Добавить в мониторинг» (<code>/monitor</code>) и отправьте ИНН. Можно указать несколько ИНН через пробел, запятую или с новой строки.</p><p>«Мои подписки» (<code>/subscriptions</code>) показывает список организаций. Для удаления используйте «Отписаться» (<code>/unmonitor</code>).</p><p>Персональные уведомления: после публикации нового реестра ЗСК вы получаете сведения по подписанным организациям, даже если статус не изменился. При появлении новых отказов приходит отдельное уведомление. Сообщение об устранении оснований не считается новым отказом. Несколько организаций могут объединяться в сообщение.</p><p>Общее сообщение об обновлении сообщает только о публикации данных; оно не означает подписку на конкретную компанию и не расходует проверки.</p><p>Уведомления отправляются без звука. Если бот заблокирован в Telegram, сообщения не доставляются.</p><p>Для платных пользователей: нужны активная подписка на компанию, действующий абонемент и остаток проверок. Каждое доставленное персональное уведомление по статусу или отказам расходует одну проверку общего пакета, но не дневной лимит ручных запросов. Уведомления, пропущенные из-за окончания абонемента, подписки или пакета, после оплаты задним числом не досылаются.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/monitor/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-payments" data-topic="payments" hidden><div class="article-heading"><span>Правила использования</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-payments" aria-label="Скопировать ссылку на раздел «Оплата и лимиты»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Оплата и лимиты</h3><p class="article-summary">Баланс, абонемент, разовая проверка, дневной лимит и порядок списания.</p><div class="command-row js-only"><span>Быстрые действия</span><button type="button" class="command-button" data-command="/balance" aria-label="Скопировать команду /balance"><code>/balance</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/pay" aria-label="Скопировать команду /pay"><code>/pay</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/abonement" aria-label="Скопировать команду /abonement"><code>/abonement</code><svg aria-hidden="true"><use href="#copy"/></svg></button><a class="command-button" href="/offer/">Читать оферту<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="article-prose"><p>Разовая проверка: 100 ₽.<br>Абонемент: 1 000 ₽, 30 дней с покупки, 300 проверок.<br>Ручные запросы по абонементу: до 30 в день по московскому времени.<br>Мониторинг одной компании: 100 ₽, до 30 дней, но не дольше срока текущего абонемента. Для подключения требуется действующий абонемент с остатком проверок.</p><p>Баланс и абонемент — не одно и то же. Обычное «Пополнить баланс» (<code>/pay</code>) только пополняет кошелек. Для покупки абонемента используйте «Абонемент» (<code>/abonement</code>). Если пополнение открыто из сценария покупки абонемента, после подтверждения платежа покупка завершается автоматически.</p><p>Порядок расхода: сначала бесплатная квота, если она назначена, затем доступная проверка абонемента, затем разовая оплата из кошелька. После расхода квоты бот сообщает остаток.</p><p>Если дневной лимит ручных проверок исчерпан, либо абонемент закончился или пакет исчерпан, следующая проверка оплачивается отдельно из кошелька. При нехватке денег проверка не выполняется.</p><p>Проверки ИНН и персональные уведомления мониторинга расходуют общий пакет. Уведомления не расходуют дневной лимит ручных запросов.</p><p>Остаток денег, квоты, проверок и срок абонемента — в «Баланс» (<code>/balance</code>). Условия — <a href="/offer/">читать на сайте</a>.</p><p>Внутренним пользователям оплата и ограничения абонемента не применяются.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/payments/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><article class="knowledge-article" id="knowledge-sources" data-topic="sources" hidden><div class="article-heading"><span>Источники и помощь</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-sources" aria-label="Скопировать ссылку на раздел «Данные и поддержка»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h3 tabindex="-1">Данные и поддержка</h3><p class="article-summary">Откуда берутся сведения, как оценить актуальность и куда обратиться с вопросом.</p><div class="command-row js-only"><span>Быстрые действия</span><button type="button" class="command-button" data-command="/feedback" aria-label="Скопировать команду /feedback"><code>/feedback</code><svg aria-hidden="true"><use href="#copy"/></svg></button><button type="button" class="command-button" data-command="/instruction" aria-label="Скопировать команду /instruction"><code>/instruction</code><svg aria-hidden="true"><use href="#copy"/></svg></button><a class="command-button" href="/offer/">Читать оферту<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="article-prose"><p>Статусы и история рисков — из загруженных реестров ЗСК; отказы — из соответствующих файлов источника. Сведения об организации — через Dadata, расшифровка ОКВЭД — из локального справочника ОКВЭД 2.</p><p>Новые файлы сначала скачиваются и проходят проверку, затем данные публикуются. Появление файла в источнике не означает мгновенного обновления карточек. Актуальность ЗСК смотрите по дате реестра.</p><p>Если сведений недостаточно или часть сервисов недоступна, отчет может содержать только доступные данные. Это не означает, что недостающих сведений не существует.</p><p>Поддержка: @zskscore_feedback_bot. Напишите ИНН, описание проблемы и время запроса; при необходимости приложите скриншот. По оплате укажите сумму, время и номер счета, если он есть. Ответ придет в чат поддержки. Никому не отправляйте данные карты, пароли и коды подтверждения.</p><p>Оферта и условия использования — <a href="/offer/">читать на сайте</a>. Отчет помогает оценить контрагента, но не заменяет самостоятельную проверку и не гарантирует отсутствие рисков.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="/knowledge/sources/">Открыть статью отдельно</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article></div><div class="copy-status" role="status" aria-live="polite"></div></div></div>
         <div class="knowledge-help">
           <p>Не нашли ответ на свой вопрос?</p>
           <a
@@ -552,7 +755,7 @@
     <footer class="site-footer wrap">
       <div class="footer-main">
         <a class="brand" href="#" title="На главную"
-          ><img src="/brand-logo.png" width="46" height="46" alt="" /><span
+          ><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span
             >ZSK <span class="brand-risk">Risk</span></span
           ></a
         >
@@ -562,14 +765,13 @@
           target="_blank"
           rel="noopener noreferrer"
           >Поддержка</a
-        ><a href="/offer/">Публичная оферта</a>
+        ><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a>
       </div>
       <div class="footer-legal">
         <span>© <span id="year">2026</span> ZSK Risk</span>
         <p>
           Независимый информационный сервис. Отчёт основан на доступных данных и
           не гарантирует отсутствие рисков. Дата реестра указана в карточке.
-          Учебные примеры на сайте не относятся к реальным компаниям.
         </p>
       </div>
     </footer>

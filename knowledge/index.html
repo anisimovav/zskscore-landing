@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <script>// Inlined in both document heads so the first frame uses the right palette.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const key = "zsk-theme";
+  const valid = (value) => value === "light" || value === "dark";
+  const preview = () => new URLSearchParams(location.search).get("theme");
+  let preference;
+  let button;
+  let links = [];
+
+  function readPreference() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Storage can be disabled. The button still works for this page.
+    }
+  }
+
+  function apply() {
+    const requested = preview();
+    const explicit = valid(requested) ? requested : preference;
+    const light = valid(explicit) ? explicit === "light" : media.matches;
+    root.dataset.theme = light ? "light" : "dark";
+    meta.content = light ? "#f7f9fd" : "#040a16";
+    if (!button) return;
+    button.title = light ? "Включить тёмную тему" : "Включить светлую тему";
+    button.setAttribute("aria-label", button.title);
+    for (const [link, href] of links) {
+      const url = new URL(href, location.origin);
+      if (valid(requested)) url.searchParams.set("theme", requested);
+      link.setAttribute(
+        "href",
+        valid(requested) ? url.pathname + url.search + url.hash : href,
+      );
+    }
+  }
+
+  readPreference();
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".theme-toggle");
+    links = Array.from(
+      document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/offer/"], a[href^="/knowledge/"]'),
+      (link) => [link, link.getAttribute("href")],
+    );
+    apply();
+    button.addEventListener("click", () => {
+      preference = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // Keep the choice in memory.
+      }
+      if (valid(preview())) {
+        const url = new URL(location.href);
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  window.addEventListener("popstate", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      readPreference();
+      apply();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      readPreference();
+      apply();
+    }
+  });
+})();
+</script>
+    <title>База знаний: проверка ИНН и статусы ЗСК — ZSK Risk</title>
+    <meta name="description" content="Инструкции ZSK Risk: проверка ИНН, цвета и статусы ЗСК, даты и история, коды типологий, отказы, мониторинг компаний, оплата и источники данных." />
+    
+    <link rel="canonical" href="https://zskscore.ru/knowledge/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ZSK Risk" />
+    <meta property="og:url" content="https://zskscore.ru/knowledge/" />
+    <meta property="og:title" content="База знаний: проверка ИНН и статусы ЗСК — ZSK Risk" />
+    <meta property="og:description" content="Инструкции ZSK Risk: проверка ИНН, цвета и статусы ЗСК, даты и история, коды типологий, отказы, мониторинг компаний, оплата и источники данных." />
+    <meta property="og:image" content="https://zskscore.ru/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="База знаний: проверка ИНН и статусы ЗСК — ZSK Risk" />
+    <meta name="twitter:description" content="Инструкции ZSK Risk: проверка ИНН, цвета и статусы ЗСК, даты и история, коды типологий, отказы, мониторинг компаний, оплата и источники данных." />
+    <meta name="twitter:image" content="https://zskscore.ru/social-preview.png" />
+    <meta name="twitter:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zskscore.ru/#website","url":"https://zskscore.ru/","name":"ZSK Risk","alternateName":"ZSK Score Bot","inLanguage":"ru"},{"@type":"WebPage","@id":"https://zskscore.ru/knowledge/#webpage","url":"https://zskscore.ru/knowledge/","name":"База знаний: проверка ИНН и статусы ЗСК — ZSK Risk","description":"Инструкции ZSK Risk: проверка ИНН, цвета и статусы ЗСК, даты и история, коды типологий, отказы, мониторинг компаний, оплата и источники данных.","inLanguage":"ru","isPartOf":{"@id":"https://zskscore.ru/#website"},"breadcrumb":{"@id":"https://zskscore.ru/knowledge/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://zskscore.ru/knowledge/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zskscore.ru/"},{"@type":"ListItem","position":2,"name":"База знаний","item":"https://zskscore.ru/knowledge/"}]}]}</script>
+    <link rel="stylesheet" href="/assets/analytics-BDgM6x1F.css" />
+    <link rel="stylesheet" href="/assets/knowledge-CqUvrJc6.css" />
+    <link rel="modulepreload" href="/assets/analytics-BqTNYz20.js" />
+    <script type="module" src="/assets/knowledge-Jcv9PNMg.js"></script>
+    <noscript><style>.js-only{display:none!important}</style></noscript>
+  </head>
+  <body class="knowledge-page knowledge-hub-page">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="site-header knowledge-page-header"><div class="wrap knowledge-header-inner">
+      <a class="brand" href="/" aria-label="ZSK Risk — на главную"><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span>ZSK <span class="brand-risk">Risk</span></span></a>
+      <a class="knowledge-header-home" href="/">На главную</a>
+      <a class="knowledge-header-bot" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">
+  <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3" />
+    <path
+      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+    />
+  </svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z" />
+  </svg>
+</button>
+
+    </div></header>
+    <main class="wrap knowledge-page-main" id="main">
+      <nav class="knowledge-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">База знаний</span></li></ol></nav>
+      <section class="knowledge-hub-intro"><p class="knowledge-eyebrow">Инструкция ZSK Risk</p><h1>База знаний</h1><p>Как проверить контрагента по ИНН, прочитать отчёт и разобраться в истории рисков</p></section><div class="knowledge-topic-grid"><a class="knowledge-topic-card" href="/knowledge/check/"><span class="knowledge-topic-number" aria-hidden="true">01</span><div><span class="knowledge-topic-kicker">Первая проверка</span><h2>Как проверить ИНН</h2><p>Что отправить боту, какие компании можно проверить и что будет в карточке.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/colors/"><span class="knowledge-topic-number" aria-hidden="true">02</span><div><span class="knowledge-topic-kicker">Как читать результат</span><h2>Цвета и статусы</h2><p>Пять обозначений, свежесть типологий и почему зелёный — не гарантия благонадёжности.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/dates/"><span class="knowledge-topic-number" aria-hidden="true">03</span><div><span class="knowledge-topic-kicker">Данные во времени</span><h2>Даты и история</h2><p>Дата реестра, начало текущего статуса, история по месяцам и возвраты в зелёный.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/typologies/"><span class="knowledge-topic-number" aria-hidden="true">04</span><div><span class="knowledge-topic-kicker">Полный справочник</span><h2>Типологии ЗСК</h2><p>Коды риска и их расшифровки из того же справочника, который использует бот.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/rejections/"><span class="knowledge-topic-number" aria-hidden="true">05</span><div><span class="knowledge-topic-kicker">Отдельный источник сигналов</span><h2>Отказы и основания</h2><p>Причины отказов, служебные типы записей и подтверждённое устранение оснований.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/monitor/"><span class="knowledge-topic-number" aria-hidden="true">06</span><div><span class="knowledge-topic-kicker">После первой проверки</span><h2>Мониторинг компаний</h2><p>Как подписаться на ИНН, какие уведомления приходят и когда расходуется пакет.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/payments/"><span class="knowledge-topic-number" aria-hidden="true">07</span><div><span class="knowledge-topic-kicker">Правила использования</span><h2>Оплата и лимиты</h2><p>Баланс, абонемент, разовая проверка, дневной лимит и порядок списания.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-topic-card" href="/knowledge/sources/"><span class="knowledge-topic-number" aria-hidden="true">08</span><div><span class="knowledge-topic-kicker">Источники и помощь</span><h2>Данные и поддержка</h2><p>Откуда берутся сведения, как оценить актуальность и куда обратиться с вопросом.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div><section class="knowledge-cta" aria-labelledby="knowledge-cta-title"><div><h2 id="knowledge-cta-title">Прочитать отчёт по своему ИНН</h2><p>Откройте ZSK Risk в Telegram и отправьте ИНН организации или ИП</p></div><a class="button primary" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-price-link" href="/#pricing">Тарифы и лимиты</a></section>
+    </main>
+    <footer class="wrap knowledge-page-footer"><nav aria-label="Ссылки внизу страницы"><a href="/">ZSK Risk</a><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Поддержка <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav><p>Сведения помогают разобраться в отчёте. Цвет статуса не заменяет оценку контрагента.</p></footer>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Clean-param: theme
+
+Sitemap: https://zskscore.ru/sitemap.xml

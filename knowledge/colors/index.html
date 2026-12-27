@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040a16" />
+    <script>// Inlined in both document heads so the first frame uses the right palette.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const key = "zsk-theme";
+  const valid = (value) => value === "light" || value === "dark";
+  const preview = () => new URLSearchParams(location.search).get("theme");
+  let preference;
+  let button;
+  let links = [];
+
+  function readPreference() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Storage can be disabled. The button still works for this page.
+    }
+  }
+
+  function apply() {
+    const requested = preview();
+    const explicit = valid(requested) ? requested : preference;
+    const light = valid(explicit) ? explicit === "light" : media.matches;
+    root.dataset.theme = light ? "light" : "dark";
+    meta.content = light ? "#f7f9fd" : "#040a16";
+    if (!button) return;
+    button.title = light ? "Включить тёмную тему" : "Включить светлую тему";
+    button.setAttribute("aria-label", button.title);
+    for (const [link, href] of links) {
+      const url = new URL(href, location.origin);
+      if (valid(requested)) url.searchParams.set("theme", requested);
+      link.setAttribute(
+        "href",
+        valid(requested) ? url.pathname + url.search + url.hash : href,
+      );
+    }
+  }
+
+  readPreference();
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector(".theme-toggle");
+    links = Array.from(
+      document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/offer/"], a[href^="/knowledge/"]'),
+      (link) => [link, link.getAttribute("href")],
+    );
+    apply();
+    button.addEventListener("click", () => {
+      preference = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // Keep the choice in memory.
+      }
+      if (valid(preview())) {
+        const url = new URL(location.href);
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  window.addEventListener("popstate", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      readPreference();
+      apply();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      readPreference();
+      apply();
+    }
+  });
+})();
+</script>
+    <title>Цвета и статусы ЗСК: как читать результат — ZSK Risk</title>
+    <meta name="description" content="Что такое ЗСК — «Знай своего клиента». Уровни риска платформы Банка России, цвета в отчёте ZSK Risk, свежесть типологий и правила чтения статусов." />
+    
+    <link rel="canonical" href="https://zskscore.ru/knowledge/colors/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ZSK Risk" />
+    <meta property="og:url" content="https://zskscore.ru/knowledge/colors/" />
+    <meta property="og:title" content="Цвета и статусы ЗСК: как читать результат — ZSK Risk" />
+    <meta property="og:description" content="Что такое ЗСК — «Знай своего клиента». Уровни риска платформы Банка России, цвета в отчёте ZSK Risk, свежесть типологий и правила чтения статусов." />
+    <meta property="og:image" content="https://zskscore.ru/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Цвета и статусы ЗСК: как читать результат — ZSK Risk" />
+    <meta name="twitter:description" content="Что такое ЗСК — «Знай своего клиента». Уровни риска платформы Банка России, цвета в отчёте ZSK Risk, свежесть типологий и правила чтения статусов." />
+    <meta name="twitter:image" content="https://zskscore.ru/social-preview.png" />
+    <meta name="twitter:image:alt" content="ZSK Risk: проверка контрагентов по ИНН в Telegram" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zskscore.ru/#website","url":"https://zskscore.ru/","name":"ZSK Risk","alternateName":"ZSK Score Bot","inLanguage":"ru"},{"@type":"WebPage","@id":"https://zskscore.ru/knowledge/colors/#webpage","url":"https://zskscore.ru/knowledge/colors/","name":"Цвета и статусы ЗСК: как читать результат — ZSK Risk","description":"Что такое ЗСК — «Знай своего клиента». Уровни риска платформы Банка России, цвета в отчёте ZSK Risk, свежесть типологий и правила чтения статусов.","inLanguage":"ru","isPartOf":{"@id":"https://zskscore.ru/#website"},"breadcrumb":{"@id":"https://zskscore.ru/knowledge/colors/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://zskscore.ru/knowledge/colors/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zskscore.ru/"},{"@type":"ListItem","position":2,"name":"База знаний","item":"https://zskscore.ru/knowledge/"},{"@type":"ListItem","position":3,"name":"Цвета и статусы","item":"https://zskscore.ru/knowledge/colors/"}]}]}</script>
+    <link rel="stylesheet" href="/assets/analytics-BDgM6x1F.css" />
+    <link rel="stylesheet" href="/assets/knowledge-CqUvrJc6.css" />
+    <link rel="modulepreload" href="/assets/analytics-BqTNYz20.js" />
+    <script type="module" src="/assets/knowledge-Jcv9PNMg.js"></script>
+    <noscript><style>.js-only{display:none!important}</style></noscript>
+  </head>
+  <body class="knowledge-page knowledge-topic-page">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="site-header knowledge-page-header"><div class="wrap knowledge-header-inner">
+      <a class="brand" href="/" aria-label="ZSK Risk — на главную"><img src="/brand-logo-96.webp" srcset="/brand-logo-96.webp 96w, /brand-logo-144.webp 144w" sizes="(max-width: 580px) 36px, (max-width: 800px) 38px, 46px" width="46" height="46" alt="" decoding="async" /><span>ZSK <span class="brand-risk">Risk</span></span></a>
+      <a class="knowledge-header-home" href="/">На главную</a>
+      <a class="knowledge-header-bot" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">
+  <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3" />
+    <path
+      d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+    />
+  </svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z" />
+  </svg>
+</button>
+
+    </div></header>
+    <main class="wrap knowledge-page-main" id="main">
+      <nav class="knowledge-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/knowledge/">База знаний</a></li><li><span aria-current="page">Цвета и статусы</span></li></ol></nav>
+      <details class="knowledge-mobile-nav"><summary>Все разделы базы знаний <svg aria-hidden="true"><use href="#arrow"/></svg></summary><nav aria-label="Разделы базы знаний"><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/" aria-current="page">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></details><div class="knowledge-page-layout"><aside class="knowledge-page-sidebar"><nav aria-label="Разделы базы знаний"><a class="knowledge-all-link" href="/knowledge/">База знаний</a><a href="/knowledge/check/">Как проверить ИНН<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/colors/" aria-current="page">Цвета и статусы<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/dates/">Даты и история<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/">Типологии ЗСК<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/">Отказы и основания<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/monitor/">Мониторинг компаний<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/payments/">Оплата и лимиты<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/sources/">Данные и поддержка<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-offer-link" href="/offer/">Оферта и условия <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></aside><div class="knowledge-page-reader"><article class="knowledge-article" id="knowledge-colors" data-topic="colors"><div class="article-heading"><span>Как читать результат</span><button type="button" class="copy-article js-only" data-copy-article="knowledge-colors" aria-label="Скопировать ссылку на раздел «Цвета и статусы»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ссылку</span></button></div><h1 tabindex="-1">Цвета и статусы</h1><p class="article-summary">Пять обозначений, свежесть типологий и почему зелёный — не гарантия благонадёжности.</p><div class="article-prose"><p class="knowledge-context">ЗСК — «Знай своего клиента», платформа Банка России. Она даёт банкам информацию о риске вовлечённости организаций и ИП в подозрительные операции. В платформе три уровня риска: низкий, средний и высокий. <a href="https://www.cbr.ru/counteraction_m_ter/platform_zsk/" target="_blank" rel="noopener noreferrer">О платформе ЗСК на сайте Банка России</a>.</p><p class="knowledge-context">В отчёте ZSK Risk цвет определяется по доступным реестрам. Оранжевый и белый — дополнительные обозначения бота: оранжевый означает жёлтый уровень с типологиями, а белый — ликвидацию или период до регистрации в истории. Ниже — правила чтения каждого цвета.</p><p>Зеленый — организация отсутствует в актуальном реестре ЗСК. Это не гарантия благонадежности.</p><p>Желтый — желтый уровень риска без указанных типологий.</p><p>Оранжевый — желтый уровень риска с типологиями. Это обозначение, используемое ботом, а не отдельный уровень в исходном реестре.</p><p>Красный — красный уровень риска ЗСК.</p><p>Белый — организация или ИП ликвидированы. В историческом профиле также обозначает период до регистрации или после ликвидации.</p><p>Свежесть типологий: для оранжевого статуса — 6 календарных месяцев с даты присвоения текущего статуса, включая граничную дату. Сравниваем с датой реестра, а не с датой запроса. Позже отображается «устойчивый риск»; при отсутствии необходимых дат свежесть не указывается.</p><p>Исторические риски и отказы могут сохраняться даже при текущем зеленом или белом статусе.</p></div><div class="article-footnote"><span>Из инструкции ZSK Risk</span><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Уточнить у поддержки</a></div></article><section class="knowledge-related" aria-labelledby="knowledge-related-title"><h2 id="knowledge-related-title">Связанные статьи</h2><div><a href="/knowledge/dates/"><span>Даты и история</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/typologies/"><span>Типологии ЗСК</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/knowledge/rejections/"><span>Отказы и основания</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="knowledge-cta" aria-labelledby="knowledge-cta-title"><div><h2 id="knowledge-cta-title">Прочитать отчёт по своему ИНН</h2><p>Откройте ZSK Risk в Telegram и отправьте ИНН организации или ИП</p></div><a class="button primary" href="https://t.me/zskscorebot" target="_blank" rel="noopener noreferrer">Открыть бота <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="knowledge-price-link" href="/#pricing">Тарифы и лимиты</a></section></div></div><div class="copy-status" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="wrap knowledge-page-footer"><nav aria-label="Ссылки внизу страницы"><a href="/">ZSK Risk</a><a href="/knowledge/">База знаний</a><a href="/offer/">Публичная оферта</a><a href="https://t.me/zskscore_feedback_bot" target="_blank" rel="noopener noreferrer">Поддержка <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav><p>Сведения помогают разобраться в отчёте. Цвет статуса не заменяет оценку контрагента.</p></footer>
+  </body>
+</html>
